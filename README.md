@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JS & PARTNERS 홈페이지
 
-## Getting Started
+jsnpartners.co.kr 리뉴얼. 국문·영문 공개 사이트와 업체가 직접 운영하는 관리자 페이지(`/admin`)로 구성된다.
 
-First, run the development server:
+| 구성 | 사용 |
+|---|---|
+| 프레임워크 | Next.js 16 (App Router, Cache Components) · React 19 · Tailwind CSS 4 |
+| 데이터 / 로그인 / 이미지 | Supabase (Postgres + RLS, Auth, Storage `media` 버킷), 서울 리전 |
+| 호스팅 | Vercel, 함수 리전 `icn1`(서울) |
+| 문의 알림 (선택) | Resend |
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 구조
+
+```
+app/[lang]/            공개 사이트 (ko, en): 홈 · works · works/[slug] · contact · privacy
+app/admin/             관리자: 대시보드 · 문의함 · 포트폴리오 · 주최사 로고 · 사이트 설정
+app/admin/export/      문의 CSV 내려받기
+lib/data.ts            공개 데이터 조회 ("use cache" + cacheTag). 관리자 저장 시 updateTag로 즉시 갱신
+lib/actions/           서버 액션 (문의 접수, 관리자 CRUD)
+lib/seed.ts            기존 사이트에서 옮긴 초기 콘텐츠 (DB가 없으면 읽기 전용 미리보기로 사용)
+supabase/migrations/   스키마, RLS, Storage 정책
+supabase/seed.sql      초기 데이터 (scripts/generate-seed.mts로 생성)
+proxy.ts               언어 리다이렉트(/ → /ko|/en), 관리자 세션 갱신
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+권한은 DB의 RLS가 최종 판단한다. 공개 사용자는 공개된 콘텐츠 읽기와 문의 등록만 할 수 있고, `public.admins`에 등록된 계정만 수정·문의 열람이 가능하다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 처음 설정
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Supabase 프로젝트 생성 (리전: Seoul `ap-northeast-2`)
+2. SQL Editor에서 `supabase/migrations/0001_init.sql` 실행 후 `supabase/seed.sql` 실행
+3. Authentication → Users → **Add user**로 업체 관리자 계정 생성 (Auto Confirm 체크)
+4. 관리자 권한 부여:
+   ```sql
+   insert into public.admins (user_id)
+   select id from auth.users where email = 'admin@example.com';
+   ```
+5. Authentication → Sign In / Providers에서 **Allow new users to sign up** 끄기 (관리자 외 가입 차단)
+6. Vercel 프로젝트에 `.env.example`의 값 입력 후 배포
+7. 도메인 연결: Vercel에 `jsnpartners.co.kr` 추가 → DNS 레코드 변경 (Cafe24 도메인 관리)
 
-## Learn More
+## 로컬 개발
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+cp .env.example .env.local   # 값 입력
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`.env.local`이 없으면 `lib/seed.ts` 내용으로 공개 사이트만 미리보기된다. 문의 저장과 관리자 페이지는 Supabase가 필요하다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 운영 메모
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 기존 Cafe24 주소(`/board/...`, `/skin-base` 등)는 `next.config.ts`에서 새 주소로 301 리다이렉트한다.
+- 문의 폼 스팸 방어는 허니팟과 DB 길이 제한뿐이다. 스팸이 늘면 Cloudflare Turnstile을 추가한다.
+- `seed/` 이미지 중 Seoul Meta Week 사진만 업체 실사진이고 나머지는 Unsplash 스톡이다. 업체 실사진으로 교체할 것.
+- 개인정보처리방침(`app/[lang]/privacy`)은 초안이다. 오픈 전에 업체 확인을 받을 것.

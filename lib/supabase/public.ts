@@ -1,0 +1,13 @@
+import "server-only";
+import { createClient } from "@supabase/supabase-js";
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./env";
+
+/**
+ * Cookie-less client for public, cacheable reads ("use cache" scopes cannot read cookies).
+ * Only sees rows that RLS exposes to the anon role.
+ */
+export function createPublicClient() {
+  return createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
