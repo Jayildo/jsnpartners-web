@@ -1,7 +1,9 @@
 import type { Dictionary } from "@/lib/dictionary";
 import { pick } from "@/lib/i18n";
 import type { Locale, SiteSettings } from "@/lib/types";
+import { Suspense } from "react";
 import { InquiryForm } from "./inquiry-form";
+import { InquiryFormWithPreset } from "./inquiry-form-preset";
 import { SectionHeading } from "./section-heading";
 
 export function ContactSection({ locale, dict, settings, headingLevel = "h2" }: { locale: Locale; dict: Dictionary; settings: SiteSettings; headingLevel?: "h1" | "h2" }) {
@@ -29,7 +31,7 @@ export function ContactSection({ locale, dict, settings, headingLevel = "h2" }: 
 
           <div className="mt-12">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-ink/50">{dict.contact.direct}</p>
-            <dl className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
+            <dl className="mt-4 divide-y divide-line border-y border-line">
               {items.map((item) => (
                 <div key={item.label} className="flex items-center justify-between gap-6 py-4">
                   <dt className="text-sm text-ink/55">{item.label}</dt>
@@ -53,7 +55,7 @@ export function ContactSection({ locale, dict, settings, headingLevel = "h2" }: 
             </dl>
           </div>
 
-          <div className="mt-12 rounded-2xl border border-ink/10 p-6">
+          <div className="mt-12 rounded-2xl border border-line bg-white/60 p-6">
             <p className="kicker !text-base">{dict.checklist.kicker}</p>
             <p className="mt-2 font-semibold">{dict.checklist.title}</p>
             <ol className="mt-4 grid grid-cols-1 gap-2 text-sm text-ink/70 sm:grid-cols-2">
@@ -67,7 +69,11 @@ export function ContactSection({ locale, dict, settings, headingLevel = "h2" }: 
           </div>
         </div>
 
-        <InquiryForm locale={locale} dict={dict.form} privacyHref={`/${locale}/privacy`} />
+        <div id="form" className="scroll-mt-24">
+          <Suspense fallback={<InquiryForm locale={locale} dict={dict.form} privacyHref={`/${locale}/privacy`} />}>
+            <InquiryFormWithPreset locale={locale} dict={dict.form} privacyHref={`/${locale}/privacy`} />
+          </Suspense>
+        </div>
       </div>
     </section>
   );

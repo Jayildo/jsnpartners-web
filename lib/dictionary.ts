@@ -15,11 +15,20 @@ const ko = {
     menu: "메뉴",
     close: "닫기",
   },
-  hero: { primary: "행사 상담 요청", secondary: "포트폴리오 보기", proof: "함께한 주최사" },
+  hero: {
+    primary: "행사 상담 요청",
+    secondary: "포트폴리오 보기",
+    proof: "함께한 주최사",
+    pick: "행사 유형을 고르면 상담 요청서가 바로 열립니다",
+    unsure: "아직 정하지 않았어요",
+    call: "전화로 바로 상담",
+    featured: "대표 프로젝트",
+  },
   services: {
     kicker: "Services",
     title: "어떤 행사든, 한 팀이 처음부터 끝까지",
     intro: "목적과 규모에 맞춰 프로그램, 공간, 운영 인력, 제작물, 참가자 동선을 하나의 실행 계획으로 묶습니다.",
+    ask: "이 유형으로 문의",
     items: [
       { title: "컨퍼런스 · 국제회의", body: "프로그램, 연사, 등록, 무대, 현장 운영까지 통합 운영합니다." },
       { title: "기업행사 · 시상식", body: "론칭, 시상식, 네트워킹 등 브랜드 메시지가 선명하게 남는 행사를 만듭니다." },
@@ -73,6 +82,7 @@ const ko = {
     hours: "운영 시간",
   },
   form: {
+    steps: ["행사 정보", "연락처", "요청 내용"],
     eventType: "행사 유형",
     eventTypes: ["컨퍼런스 / 국제회의", "기업행사 / 시상식", "IR / 투자자 행사", "Web3 / 블록체인 서밋", "전시 / 박람회", "기타"],
     attendees: "예상 참가 인원",
@@ -140,11 +150,20 @@ const en: Dictionary = {
     menu: "Menu",
     close: "Close",
   },
-  hero: { primary: "Start a project", secondary: "See our work", proof: "Trusted by" },
+  hero: {
+    primary: "Start a project",
+    secondary: "See our work",
+    proof: "Trusted by",
+    pick: "Pick an event type to open your brief",
+    unsure: "Not sure yet",
+    call: "Call us now",
+    featured: "Featured project",
+  },
   services: {
     kicker: "Services",
     title: "One team, from first brief to final applause",
     intro: "We bring program, venue, staffing, production and attendee flow together into a single execution plan.",
+    ask: "Ask about this",
     items: [
       { title: "Conferences & Congresses", body: "Program, speakers, registration, staging and on-site operations under one roof." },
       { title: "Corporate Events & Awards", body: "Launches, award ceremonies and networking events that make the brand message stick." },
@@ -198,6 +217,7 @@ const en: Dictionary = {
     hours: "Hours",
   },
   form: {
+    steps: ["The event", "Your details", "Your request"],
     eventType: "Event type",
     eventTypes: ["Conference / Congress", "Corporate event / Awards", "IR / Investor event", "Web3 / Blockchain summit", "Exhibition / Trade show", "Other"],
     attendees: "Expected attendance",

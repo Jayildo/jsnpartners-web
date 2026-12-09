@@ -8,7 +8,21 @@ import type { Locale } from "@/lib/types";
 
 const initial: InquiryState = { status: "idle" };
 
-function ChipGroup({ name, legend, options, required, invalid }: { name: string; legend: string; options: string[]; required?: boolean; invalid?: boolean }) {
+function ChipGroup({
+  name,
+  legend,
+  options,
+  required,
+  invalid,
+  defaultIndex,
+}: {
+  name: string;
+  legend: string;
+  options: string[];
+  required?: boolean;
+  invalid?: boolean;
+  defaultIndex?: number;
+}) {
   return (
     <fieldset aria-invalid={invalid || undefined}>
       <legend className={`mb-3 text-sm font-semibold ${invalid ? "text-red-700" : ""}`}>
@@ -18,7 +32,7 @@ function ChipGroup({ name, legend, options, required, invalid }: { name: string;
       <div className="flex flex-wrap gap-2">
         {options.map((label, i) => (
           <label key={label}>
-            <input type="radio" name={name} value={i} className="peer sr-only" required={required && i === 0} />
+            <input type="radio" name={name} value={i} className="peer sr-only" required={required && i === 0} defaultChecked={i === defaultIndex} />
             <span className="chip">{label}</span>
           </label>
         ))}
@@ -27,7 +41,27 @@ function ChipGroup({ name, legend, options, required, invalid }: { name: string;
   );
 }
 
-export function InquiryForm({ locale, dict, privacyHref }: { locale: Locale; dict: Dictionary["form"]; privacyHref: string }) {
+function Step({ n, title }: { n: number; title: string }) {
+  return (
+    <div className="flex items-center gap-3 border-b border-line pb-3">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">{n}</span>
+      <h3 className="font-bold tracking-tight">{title}</h3>
+    </div>
+  );
+}
+
+export function InquiryForm({
+  locale,
+  dict,
+  privacyHref,
+  preset,
+}: {
+  locale: Locale;
+  dict: Dictionary["form"];
+  privacyHref: string;
+  /** Event type index chosen before landing on the form (e.g. from the home page). */
+  preset?: number;
+}) {
   const [state, action, pending] = useActionState(submitInquiry, initial);
   const bad = new Set(state.fields ?? []);
 
@@ -60,7 +94,7 @@ export function InquiryForm({ locale, dict, privacyHref }: { locale: Locale; dic
         const data = new FormData(e.currentTarget);
         startTransition(() => action(data));
       }}
-      className="space-y-8 rounded-3xl bg-white p-6 md:p-10"
+      className="space-y-8 rounded-3xl border border-line bg-white p-6 shadow-[0_30px_80px_-40px_rgb(11_11_12/0.25)] md:p-10"
     >
       <input type="hidden" name="locale" value={locale} />
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
@@ -70,7 +104,16 @@ export function InquiryForm({ locale, dict, privacyHref }: { locale: Locale; dic
         </label>
       </div>
 
-      <ChipGroup name="event_type" legend={dict.eventType} options={dict.eventTypes} required invalid={bad.has("event_type")} />
+      <Step n={1} title={dict.steps[0]} />
+      <ChipGroup
+        key={preset ?? "none"}
+        name="event_type"
+        legend={dict.eventType}
+        options={dict.eventTypes}
+        required
+        invalid={bad.has("event_type")}
+        defaultIndex={preset}
+      />
       <div className="grid gap-8 md:grid-cols-2">
         <ChipGroup name="attendees" legend={dict.attendees} options={dict.attendeeOptions} />
         <ChipGroup name="budget" legend={dict.budget} options={dict.budgetOptions} />
@@ -81,6 +124,7 @@ export function InquiryForm({ locale, dict, privacyHref }: { locale: Locale; dic
         <input name="event_date" className="field" placeholder={dict.eventDatePlaceholder} maxLength={100} />
       </label>
 
+      <Step n={2} title={dict.steps[1]} />
       <div className="grid gap-5 md:grid-cols-2">
         <label className="block">
           {label(dict.name, true)}
@@ -100,12 +144,13 @@ export function InquiryForm({ locale, dict, privacyHref }: { locale: Locale; dic
         </label>
       </div>
 
+      <Step n={3} title={dict.steps[2]} />
       <label className="block">
         {label(dict.message, true)}
         <textarea name="message" className="field min-h-36 resize-y" required maxLength={5000} placeholder={dict.messagePlaceholder} aria-invalid={bad.has("message") || undefined} />
       </label>
 
-      <div className="rounded-2xl bg-paper p-5">
+      <div className="rounded-2xl bg-paper-2 p-5">
         <label className="flex cursor-pointer items-start gap-3">
           <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 shrink-0 accent-ink" aria-invalid={bad.has("consent") || undefined} />
           <span className="text-sm">

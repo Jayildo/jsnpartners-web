@@ -22,7 +22,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const dict = getDictionary(lang);
   const settings = await getSiteSettings();
   return (
-    <div className="bg-ink pt-16 md:pt-20">
+    <div className="pt-16 md:pt-20">
       <ContactSection locale={lang} dict={dict} settings={settings} headingLevel="h1" />
     </div>
   );

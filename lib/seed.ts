@@ -248,12 +248,12 @@ export const DEFAULT_SETTINGS: SiteSettings = {
       en: "Conference · Corporate · IR · Web3 · MICE",
     },
     title: {
-      ko: "기획부터 현장 운영까지,\n행사의 모든 순간을 책임집니다",
-      en: "From the first brief\nto the final applause.",
+      ko: "어떤 행사를\n준비하고 계세요?",
+      en: "What are you\nplanning next?",
     },
     subtitle: {
-      ko: "컨퍼런스, 기업행사, IR, Web3 서밋, 전시를 전략 수립부터 현장 운영까지 한 팀이 실행합니다.",
-      en: "Conferences, corporate events, IR, Web3 summits and exhibitions, planned and run by one team from strategy to on-site operations.",
+      ko: "컨퍼런스부터 Web3 서밋까지, 기획과 현장 운영을 한 팀이 끝까지 책임집니다. 유형만 고르시면 24시간 안에 담당자가 연락드립니다.",
+      en: "From conferences to Web3 summits, one team plans and runs it end to end. Pick a type and we will get back to you within 24 hours.",
     },
     image_url: "/seed/seoul-meta-week-2025.jpg",
   },
