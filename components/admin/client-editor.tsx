@@ -2,18 +2,19 @@
 
 import { useActionState } from "react";
 import { deleteClient, moveClient, saveClient, type ActionResult } from "@/lib/actions/admin";
-import type { Client } from "@/lib/types";
+import type { Client, ClientKind } from "@/lib/types";
 import { ActionForm } from "./action-form";
 import { ImageField } from "./image-field";
 import { ActionButton } from "./row-actions";
 
-export function ClientEditor({ client, isFirst, isLast }: { client?: Client; isFirst?: boolean; isLast?: boolean }) {
+export function ClientEditor({ client, kind = client?.kind ?? "client", isFirst, isLast }: { client?: Client; kind?: ClientKind; isFirst?: boolean; isLast?: boolean }) {
   const [state, action, pending] = useActionState<ActionResult, FormData>(saveClient, { ok: true, message: "" });
 
   return (
     <ActionForm action={action} className="grid gap-5 rounded-2xl border border-ink/10 bg-white p-5 md:grid-cols-[220px_minmax(0,1fr)]">
       <input type="hidden" name="id" value={client?.id ?? ""} />
-      <ImageField name="logo_url" defaultValue={client?.logo_url} folder="clients" label="로고 (선택)" aspect="aspect-[5/2]" contain hint="투명 배경 PNG·SVG 권장. 사이트에는 흰색 단색으로 표시됩니다." />
+      <input type="hidden" name="kind" value={kind} />
+      <ImageField name="logo_url" defaultValue={client?.logo_url} folder="clients" label="로고 (선택)" aspect="aspect-[5/2]" contain hint="투명 배경 PNG·SVG 권장. 사이트에는 회색조로 표시됩니다." />
       <div className="space-y-4">
         <div className="grid gap-4 md:grid-cols-2">
           <label className="block">
@@ -26,6 +27,18 @@ export function ClientEditor({ client, isFirst, isLast }: { client?: Client; isF
             <span className="mb-1.5 block text-sm font-semibold">이름 (English)</span>
             <input name="name_en" defaultValue={client?.name_en} className="field !min-h-11 !py-2.5" />
           </label>
+          {kind === "partner" && (
+            <>
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-semibold">협력 분야 (국문)</span>
+                <input name="role_ko" defaultValue={client?.role_ko} placeholder="예: 무대 · 음향 · 조명" className="field !min-h-11 !py-2.5" />
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-semibold">협력 분야 (English)</span>
+                <input name="role_en" defaultValue={client?.role_en} placeholder="e.g. Staging & AV" className="field !min-h-11 !py-2.5" />
+              </label>
+            </>
+          )}
         </div>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="published" defaultChecked={client?.published ?? true} className="h-4 w-4 accent-ink" />

@@ -9,7 +9,7 @@ const ITEMS = [
   { href: "/admin", label: "대시보드", exact: true },
   { href: "/admin/inquiries", label: "문의함" },
   { href: "/admin/works", label: "포트폴리오" },
-  { href: "/admin/clients", label: "주최사 · 로고" },
+  { href: "/admin/clients", label: "고객사 · 협력사" },
   { href: "/admin/settings", label: "사이트 설정" },
 ];
 

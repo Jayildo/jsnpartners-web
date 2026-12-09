@@ -35,10 +35,18 @@ export type Work = {
   updated_at?: string;
 };
 
+export const CLIENT_KINDS = ["client", "partner"] as const;
+export type ClientKind = (typeof CLIENT_KINDS)[number];
+
+/** A host we delivered events for ('client') or a company we deliver events with ('partner'). */
 export type Client = {
   id: string;
+  kind: ClientKind;
   name_ko: string;
   name_en: string;
+  /** Partner's field, e.g. 무대·음향. Empty for clients. */
+  role_ko: string;
+  role_en: string;
   logo_url: string | null;
   website: string | null;
   published: boolean;

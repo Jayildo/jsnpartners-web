@@ -233,10 +233,10 @@ export const SEED_WORKS: SeedWork[] = [
 ];
 
 export const SEED_CLIENTS: Omit<Client, "id">[] = [
-  { name_ko: "범부처 전주기 의료기기 연구개발사업단", name_en: "Korea Medical Device Development Fund", logo_url: null, website: null, published: true, sort_order: 10 },
-  { name_ko: "Sahara AI", name_en: "Sahara AI", logo_url: null, website: null, published: true, sort_order: 20 },
-  { name_ko: "Seoul Meta Week", name_en: "Seoul Meta Week", logo_url: null, website: null, published: true, sort_order: 30 },
-  { name_ko: "Korea Pavilion · Tokyo Game Show", name_en: "Korea Pavilion · Tokyo Game Show", logo_url: null, website: null, published: true, sort_order: 40 },
+  { kind: "client", name_ko: "범부처 전주기 의료기기 연구개발사업단", name_en: "Korea Medical Device Development Fund", role_ko: "", role_en: "", logo_url: null, website: null, published: true, sort_order: 10 },
+  { kind: "client", name_ko: "Sahara AI", name_en: "Sahara AI", role_ko: "", role_en: "", logo_url: null, website: null, published: true, sort_order: 20 },
+  { kind: "client", name_ko: "Seoul Meta Week", name_en: "Seoul Meta Week", role_ko: "", role_en: "", logo_url: null, website: null, published: true, sort_order: 30 },
+  { kind: "client", name_ko: "Korea Pavilion · Tokyo Game Show", name_en: "Korea Pavilion · Tokyo Game Show", role_ko: "", role_en: "", logo_url: null, website: null, published: true, sort_order: 40 },
 ];
 
 const ADDRESS_KO = "강원특별자치도 원주시 만대로 200-22 블루타워 207호";
@@ -248,12 +248,12 @@ export const DEFAULT_SETTINGS: SiteSettings = {
       en: "Conference · Corporate · IR · Web3 · MICE",
     },
     title: {
-      ko: "어떤 행사를\n준비하고 계세요?",
-      en: "What are you\nplanning next?",
+      ko: "검증된 파트너와 함께,\n행사의 처음부터 끝까지",
+      en: "Every event, end to end,\nwith partners we trust.",
     },
     subtitle: {
-      ko: "컨퍼런스부터 Web3 서밋까지, 기획과 현장 운영을 한 팀이 끝까지 책임집니다. 유형만 고르시면 24시간 안에 담당자가 연락드립니다.",
-      en: "From conferences to Web3 summits, one team plans and runs it end to end. Pick a type and we will get back to you within 24 hours.",
+      ko: "JS & PARTNERS는 컨퍼런스, 기업행사, IR, Web3 서밋, 전시를 기획하고 무대·영상·제작·통역 분야의 전문 파트너들과 함께 현장을 완성하는 이벤트 에이전시입니다.",
+      en: "JS & PARTNERS plans conferences, corporate events, IR, Web3 summits and exhibitions, and delivers them with specialist partners in staging, AV, production and interpretation.",
     },
     image_url: "/seed/seoul-meta-week-2025.jpg",
   },

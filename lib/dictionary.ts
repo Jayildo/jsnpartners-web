@@ -7,8 +7,10 @@ const ko = {
       "컨퍼런스, 기업행사, IR, Web3 서밋, 전시를 전략 수립부터 현장 운영까지 실행하는 이벤트 에이전시 JS & PARTNERS.",
   },
   nav: {
+    about: "회사 소개",
     services: "서비스",
     works: "포트폴리오",
+    partners: "파트너",
     process: "진행 방식",
     contact: "문의",
     cta: "행사 상담 요청",
@@ -18,11 +20,43 @@ const ko = {
   hero: {
     primary: "행사 상담 요청",
     secondary: "포트폴리오 보기",
+    about: "회사 소개 보기",
     proof: "함께한 주최사",
     pick: "행사 유형을 고르면 상담 요청서가 바로 열립니다",
     unsure: "아직 정하지 않았어요",
     call: "전화로 바로 상담",
     featured: "대표 프로젝트",
+  },
+  about: {
+    kicker: "About us",
+    title: "행사의 목적에서 시작해\n현장의 마지막 순간까지",
+    intro:
+      "JS & PARTNERS는 컨퍼런스, 기업행사, IR, Web3 서밋, 전시를 기획하고 운영하는 이벤트 에이전시입니다. 국내외 주최사의 행사를 전략 수립부터 현장 운영, 결과 보고까지 직접 책임집니다.",
+    pillars: [
+      { title: "기획 · 연출", body: "행사 목적과 대상에 맞춰 프로그램, 연출 콘셉트, 참가자 경험을 설계합니다." },
+      { title: "운영 · 진행", body: "등록, 의전, VIP 케어, 세션 운영까지 현장을 총괄하고 리스크를 관리합니다." },
+      { title: "제작 · 기술", body: "무대, 음향, 조명, LED, 제작물을 전문 파트너와 함께 하나의 공정으로 관리합니다." },
+      { title: "글로벌 행사", body: "해외 전시와 국제 행사에서 다국어 운영, 해외 연사·바이어 응대를 지원합니다." },
+    ],
+  },
+  network: {
+    kicker: "How we work",
+    title: "JS & PARTNERS가 중심을 잡고,\n분야별 전문 파트너가 함께 만듭니다",
+    intro:
+      "행사 하나에는 무대, 영상, 제작, 통역, 케이터링 등 여러 전문 분야가 필요합니다. JS & PARTNERS가 총괄 PM으로서 반복 협업으로 검증된 파트너들을 하나의 팀처럼 움직입니다.",
+    hub: "총괄 PM · 기획 · 현장 운영",
+    fields: ["무대 · 음향 · 조명", "LED · 영상 · 중계", "공간 · 베뉴", "제작물 · 사인", "통역 · 의전", "케이터링", "등록 · IT 시스템", "촬영 · 기록"],
+    points: [
+      { title: "단일 창구", body: "고객은 JS & PARTNERS 한 곳과만 소통합니다. 파트너 간 조율은 저희가 맡습니다." },
+      { title: "검증된 파트너", body: "반복 협업으로 손발을 맞춘 파트너와 함께해 품질 편차를 줄입니다." },
+      { title: "통합 품질 관리", body: "운영 매뉴얼과 리허설로 모든 파트너의 공정을 하나의 일정으로 묶습니다." },
+    ],
+  },
+  partners: {
+    kicker: "Clients & Partners",
+    title: "함께한 고객사와 파트너",
+    clients: "고객사 · 주최사",
+    partners: "협력 파트너",
   },
   services: {
     kicker: "Services",
@@ -142,8 +176,10 @@ const en: Dictionary = {
       "JS & PARTNERS plans and runs conferences, corporate events, IR, Web3 summits and exhibitions in Korea and abroad, from strategy to on-site operations.",
   },
   nav: {
+    about: "About",
     services: "Services",
     works: "Works",
+    partners: "Partners",
     process: "Process",
     contact: "Contact",
     cta: "Start a project",
@@ -153,11 +189,43 @@ const en: Dictionary = {
   hero: {
     primary: "Start a project",
     secondary: "See our work",
+    about: "About us",
     proof: "Trusted by",
     pick: "Pick an event type to open your brief",
     unsure: "Not sure yet",
     call: "Call us now",
     featured: "Featured project",
+  },
+  about: {
+    kicker: "About us",
+    title: "From the purpose of the event\nto its very last moment",
+    intro:
+      "JS & PARTNERS is an event agency that plans and runs conferences, corporate events, IR, Web3 summits and exhibitions. We take direct responsibility for events in Korea and abroad, from strategy to on-site operations and the final report.",
+    pillars: [
+      { title: "Planning & creative", body: "Program, creative concept and attendee experience designed around the purpose and audience of the event." },
+      { title: "Operations", body: "Registration, protocol, VIP care and session management, with one team in charge of the floor and its risks." },
+      { title: "Production", body: "Staging, sound, lighting, LED and printed materials, managed with specialist partners as a single workflow." },
+      { title: "Global events", body: "Multilingual operations, international speakers and buyer meetings for overseas shows and global events." },
+    ],
+  },
+  network: {
+    kicker: "How we work",
+    title: "We lead the project.\nSpecialist partners build it with us.",
+    intro:
+      "A single event needs staging, AV, production, interpretation, catering and more. As the lead project manager, JS & PARTNERS runs a network of partners proven over many projects as one team.",
+    hub: "Lead PM · Planning · On-site operations",
+    fields: ["Staging · Sound · Lighting", "LED · Video · Streaming", "Venues", "Production · Signage", "Interpretation · Protocol", "Catering", "Registration · IT", "Photo · Video coverage"],
+    points: [
+      { title: "One point of contact", body: "You talk to JS & PARTNERS only. We coordinate every partner." },
+      { title: "Proven partners", body: "Partners we have worked with again and again, so quality stays consistent." },
+      { title: "Integrated quality control", body: "Run sheets and rehearsals bring every partner onto one schedule." },
+    ],
+  },
+  partners: {
+    kicker: "Clients & Partners",
+    title: "Clients and partners we work with",
+    clients: "Clients · Hosts",
+    partners: "Partners",
   },
   services: {
     kicker: "Services",

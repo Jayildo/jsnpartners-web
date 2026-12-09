@@ -117,7 +117,13 @@ export async function setWorkFlag(id: string, flag: "published" | "featured", va
 
 async function move(table: "works" | "clients", id: string, direction: "up" | "down") {
   const { supabase } = await assertAdmin();
-  const { data, error } = await supabase.from(table).select("id, sort_order").order("sort_order", { ascending: true });
+  let query = supabase.from(table).select("id, sort_order");
+  if (table === "clients") {
+    // Clients and partners are listed separately, so reorder within the row's own kind.
+    const { data: row } = await supabase.from("clients").select("kind").eq("id", id).maybeSingle();
+    if (row?.kind) query = query.eq("kind", row.kind);
+  }
+  const { data, error } = await query.order("sort_order", { ascending: true });
   if (error || !data) throw new Error(error?.message ?? "load failed");
   const i = data.findIndex((r) => r.id === id);
   const j = direction === "up" ? i - 1 : i + 1;
@@ -170,9 +176,13 @@ export async function saveClient(_prev: ActionResult, form: FormData): Promise<A
   const id = str(form, "id", 64);
   const nameKo = str(form, "name_ko", 200);
   if (!nameKo) return fail("국문 이름을 입력하세요.");
+  const kind = str(form, "kind", 20) === "partner" ? "partner" : "client";
   const record = {
+    kind,
     name_ko: nameKo,
     name_en: str(form, "name_en", 200),
+    role_ko: kind === "partner" ? str(form, "role_ko", 100) : "",
+    role_en: kind === "partner" ? str(form, "role_en", 100) : "",
     logo_url: str(form, "logo_url", 1000) || null,
     website: str(form, "website", 500) || null,
     published: form.get("published") === "on",

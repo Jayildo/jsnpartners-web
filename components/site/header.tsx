@@ -37,9 +37,10 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
   const switchHref = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${other}`);
 
   const links = [
+    { href: `/${locale}#about`, label: nav.about },
     { href: `/${locale}#services`, label: nav.services },
     { href: `/${locale}/works`, label: nav.works },
-    { href: `/${locale}#process`, label: nav.process },
+    { href: `/${locale}#partners`, label: nav.partners },
     { href: `/${locale}/contact`, label: nav.contact },
   ];
 
