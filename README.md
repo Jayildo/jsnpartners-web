@@ -37,7 +37,8 @@ proxy.ts               언어 리다이렉트(/ → /ko|/en), 관리자 세션 �
    ```
 5. Auth는 같은 프로젝트의 다른 앱과 공유된다. 관리자 권한은 `jsn.admins`에 등록된 계정에만 있으므로 가입 설정은 건드리지 않는다.
 6. Vercel 프로젝트에 `.env.example`의 값 입력 후 배포
-7. 도메인 연결: Vercel에 `jsnpartners.co.kr` 추가 → DNS 레코드 변경 (Cafe24 도메인 관리)
+   - `NEXT_PUBLIC_SITE_URL`은 비워두면 MVP 모드: `*.vercel.app` 주소 기준으로 동작하고 사이트 전체가 noindex.
+7. 도메인 연결: Vercel에 `jsnpartners.co.kr` 추가 → DNS 레코드 변경 (Cafe24 도메인 관리) → `NEXT_PUBLIC_SITE_URL=https://jsnpartners.co.kr` 설정 후 재배포하면 검색 노출 시작
 
 ## 로컬 개발
 

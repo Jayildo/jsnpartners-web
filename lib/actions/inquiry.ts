@@ -5,6 +5,7 @@ import { getDictionary } from "@/lib/dictionary";
 import { toLocale } from "@/lib/i18n";
 import { createPublicClient } from "@/lib/supabase/public";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { SITE_URL } from "@/lib/site-url";
 import { getSiteSettings } from "@/lib/data";
 
 export type InquiryState = {
@@ -95,7 +96,7 @@ async function notify(record: Record<string, string | boolean>) {
         to: [to],
         reply_to: String(record.email),
         subject: `[홈페이지 문의] ${record.company} · ${record.event_type}`,
-        text: `${rows}\n\n문의 내용:\n${record.message}\n\n관리자 페이지에서 확인: ${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/admin/inquiries`,
+        text: `${rows}\n\n문의 내용:\n${record.message}\n\n관리자 페이지에서 확인: ${SITE_URL}/admin/inquiries`,
       }),
     });
     if (!res.ok) console.error("[inquiry] notify failed:", res.status, await res.text());

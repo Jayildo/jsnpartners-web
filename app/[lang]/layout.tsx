@@ -5,7 +5,7 @@ import { instrument, pretendard } from "../fonts";
 import { getDictionary } from "@/lib/dictionary";
 import { hasLocale } from "@/lib/i18n";
 import { getSiteSettings } from "@/lib/data";
-import { SITE_URL } from "@/lib/site-url";
+import { IS_LIVE, SITE_URL } from "@/lib/site-url";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { MobileBar } from "@/components/site/mobile-bar";
@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       images: [{ url: "/seed/seoul-meta-week-2025.jpg", width: 2000, height: 1333 }],
     },
     icons: { icon: "/favicon.ico" },
+    ...(IS_LIVE ? {} : { robots: { index: false, follow: false } }),
   };
 }
 
