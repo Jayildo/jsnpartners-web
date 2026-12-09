@@ -1,43 +1,46 @@
--- JS & PARTNERS website schema
+-- JS & PARTNERS website schema.
+-- Lives in its own "jsn" schema inside a shared Supabase project.
 -- Public site reads published content with the anon key.
--- Admin users (listed in public.admins) manage everything through RLS.
+-- Admin users (listed in jsn.admins) manage everything through RLS.
 
-create extension if not exists "pgcrypto";
+create schema if not exists jsn;
+grant usage on schema jsn to anon, authenticated, service_role;
 
 -- ---------------------------------------------------------------------------
 -- Admins
 -- ---------------------------------------------------------------------------
-create table if not exists public.admins (
+create table if not exists jsn.admins (
   user_id uuid primary key references auth.users (id) on delete cascade,
   created_at timestamptz not null default now()
 );
 
-alter table public.admins enable row level security;
+alter table jsn.admins enable row level security;
 
-create or replace function public.is_admin()
+create or replace function jsn.is_admin()
 returns boolean
 language sql
 stable
 security definer
-set search_path = public
+set search_path = jsn
 as $$
-  select exists (select 1 from public.admins where user_id = auth.uid());
+  select exists (select 1 from jsn.admins where user_id = auth.uid());
 $$;
 
-revoke all on function public.is_admin() from public;
-grant execute on function public.is_admin() to anon, authenticated;
+revoke all on function jsn.is_admin() from public;
+grant execute on function jsn.is_admin() to anon, authenticated;
 
-drop policy if exists "admins read self" on public.admins;
-create policy "admins read self" on public.admins
+drop policy if exists "admins read self" on jsn.admins;
+create policy "admins read self" on jsn.admins
   for select to authenticated
   using (user_id = auth.uid());
 
 -- ---------------------------------------------------------------------------
 -- updated_at helper
 -- ---------------------------------------------------------------------------
-create or replace function public.set_updated_at()
+create or replace function jsn.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -48,7 +51,7 @@ $$;
 -- ---------------------------------------------------------------------------
 -- Works (portfolio)
 -- ---------------------------------------------------------------------------
-create table if not exists public.works (
+create table if not exists jsn.works (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
   category text not null check (category in ('conference', 'corporate', 'ir', 'web3', 'exhibition', 'other')),
@@ -78,29 +81,29 @@ create table if not exists public.works (
   updated_at timestamptz not null default now()
 );
 
-create index if not exists works_published_sort_idx on public.works (published, sort_order, event_date desc);
+create index if not exists works_published_sort_idx on jsn.works (published, sort_order, event_date desc);
 
-drop trigger if exists works_updated_at on public.works;
-create trigger works_updated_at before update on public.works
-  for each row execute function public.set_updated_at();
+drop trigger if exists works_updated_at on jsn.works;
+create trigger works_updated_at before update on jsn.works
+  for each row execute function jsn.set_updated_at();
 
-alter table public.works enable row level security;
+alter table jsn.works enable row level security;
 
-drop policy if exists "works public read" on public.works;
-create policy "works public read" on public.works
+drop policy if exists "works public read" on jsn.works;
+create policy "works public read" on jsn.works
   for select to anon, authenticated
-  using (published or public.is_admin());
+  using (published or jsn.is_admin());
 
-drop policy if exists "works admin write" on public.works;
-create policy "works admin write" on public.works
+drop policy if exists "works admin write" on jsn.works;
+create policy "works admin write" on jsn.works
   for all to authenticated
-  using (public.is_admin())
-  with check (public.is_admin());
+  using (jsn.is_admin())
+  with check (jsn.is_admin());
 
 -- ---------------------------------------------------------------------------
 -- Clients / hosts (logo strip)
 -- ---------------------------------------------------------------------------
-create table if not exists public.clients (
+create table if not exists jsn.clients (
   id uuid primary key default gen_random_uuid(),
   name_ko text not null,
   name_en text not null default '',
@@ -112,57 +115,57 @@ create table if not exists public.clients (
   updated_at timestamptz not null default now()
 );
 
-drop trigger if exists clients_updated_at on public.clients;
-create trigger clients_updated_at before update on public.clients
-  for each row execute function public.set_updated_at();
+drop trigger if exists clients_updated_at on jsn.clients;
+create trigger clients_updated_at before update on jsn.clients
+  for each row execute function jsn.set_updated_at();
 
-alter table public.clients enable row level security;
+alter table jsn.clients enable row level security;
 
-drop policy if exists "clients public read" on public.clients;
-create policy "clients public read" on public.clients
+drop policy if exists "clients public read" on jsn.clients;
+create policy "clients public read" on jsn.clients
   for select to anon, authenticated
-  using (published or public.is_admin());
+  using (published or jsn.is_admin());
 
-drop policy if exists "clients admin write" on public.clients;
-create policy "clients admin write" on public.clients
+drop policy if exists "clients admin write" on jsn.clients;
+create policy "clients admin write" on jsn.clients
   for all to authenticated
-  using (public.is_admin())
-  with check (public.is_admin());
+  using (jsn.is_admin())
+  with check (jsn.is_admin());
 
 -- ---------------------------------------------------------------------------
 -- Site settings (single row, JSON document validated in the app)
 -- ---------------------------------------------------------------------------
-create table if not exists public.site_settings (
+create table if not exists jsn.site_settings (
   id integer primary key default 1 check (id = 1),
   data jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
 
-drop trigger if exists site_settings_updated_at on public.site_settings;
-create trigger site_settings_updated_at before update on public.site_settings
-  for each row execute function public.set_updated_at();
+drop trigger if exists site_settings_updated_at on jsn.site_settings;
+create trigger site_settings_updated_at before update on jsn.site_settings
+  for each row execute function jsn.set_updated_at();
 
-alter table public.site_settings enable row level security;
+alter table jsn.site_settings enable row level security;
 
-drop policy if exists "settings public read" on public.site_settings;
-create policy "settings public read" on public.site_settings
+drop policy if exists "settings public read" on jsn.site_settings;
+create policy "settings public read" on jsn.site_settings
   for select to anon, authenticated
   using (true);
 
-drop policy if exists "settings admin write" on public.site_settings;
-create policy "settings admin write" on public.site_settings
+drop policy if exists "settings admin write" on jsn.site_settings;
+create policy "settings admin write" on jsn.site_settings
   for all to authenticated
-  using (public.is_admin())
-  with check (public.is_admin());
+  using (jsn.is_admin())
+  with check (jsn.is_admin());
 
-insert into public.site_settings (id, data) values (1, '{}'::jsonb)
+insert into jsn.site_settings (id, data) values (1, '{}'::jsonb)
 on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------------
 -- Inquiries (lead inbox)
 -- Anyone may insert a new inquiry; only admins can read or change them.
 -- ---------------------------------------------------------------------------
-create table if not exists public.inquiries (
+create table if not exists jsn.inquiries (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -181,56 +184,65 @@ create table if not exists public.inquiries (
   admin_note text not null default ''
 );
 
-create index if not exists inquiries_status_created_idx on public.inquiries (status, created_at desc);
+create index if not exists inquiries_status_created_idx on jsn.inquiries (status, created_at desc);
 
-drop trigger if exists inquiries_updated_at on public.inquiries;
-create trigger inquiries_updated_at before update on public.inquiries
-  for each row execute function public.set_updated_at();
+drop trigger if exists inquiries_updated_at on jsn.inquiries;
+create trigger inquiries_updated_at before update on jsn.inquiries
+  for each row execute function jsn.set_updated_at();
 
-alter table public.inquiries enable row level security;
+alter table jsn.inquiries enable row level security;
 
-drop policy if exists "inquiries public insert" on public.inquiries;
-create policy "inquiries public insert" on public.inquiries
+drop policy if exists "inquiries public insert" on jsn.inquiries;
+create policy "inquiries public insert" on jsn.inquiries
   for insert to anon, authenticated
   with check (status = 'new' and admin_note = '' and consent);
 
-drop policy if exists "inquiries admin read" on public.inquiries;
-create policy "inquiries admin read" on public.inquiries
+drop policy if exists "inquiries admin read" on jsn.inquiries;
+create policy "inquiries admin read" on jsn.inquiries
   for select to authenticated
-  using (public.is_admin());
+  using (jsn.is_admin());
 
-drop policy if exists "inquiries admin update" on public.inquiries;
-create policy "inquiries admin update" on public.inquiries
+drop policy if exists "inquiries admin update" on jsn.inquiries;
+create policy "inquiries admin update" on jsn.inquiries
   for update to authenticated
-  using (public.is_admin())
-  with check (public.is_admin());
+  using (jsn.is_admin())
+  with check (jsn.is_admin());
 
-drop policy if exists "inquiries admin delete" on public.inquiries;
-create policy "inquiries admin delete" on public.inquiries
+drop policy if exists "inquiries admin delete" on jsn.inquiries;
+create policy "inquiries admin delete" on jsn.inquiries
   for delete to authenticated
-  using (public.is_admin());
+  using (jsn.is_admin());
 
 -- ---------------------------------------------------------------------------
--- Storage: public "media" bucket, admin-only writes
+-- Storage: public "jsn-media" bucket, admin-only writes
 -- ---------------------------------------------------------------------------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('media', 'media', true, 15728640, array['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/svg+xml'])
+values ('jsn-media', 'jsn-media', true, 15728640, array['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/svg+xml'])
 on conflict (id) do update set
   public = excluded.public,
   file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
 
-drop policy if exists "media admin insert" on storage.objects;
-create policy "media admin insert" on storage.objects
+drop policy if exists "jsn media admin insert" on storage.objects;
+create policy "jsn media admin insert" on storage.objects
   for insert to authenticated
-  with check (bucket_id = 'media' and public.is_admin());
+  with check (bucket_id = 'jsn-media' and jsn.is_admin());
 
-drop policy if exists "media admin update" on storage.objects;
-create policy "media admin update" on storage.objects
+drop policy if exists "jsn media admin update" on storage.objects;
+create policy "jsn media admin update" on storage.objects
   for update to authenticated
-  using (bucket_id = 'media' and public.is_admin());
+  using (bucket_id = 'jsn-media' and jsn.is_admin());
 
-drop policy if exists "media admin delete" on storage.objects;
-create policy "media admin delete" on storage.objects
+drop policy if exists "jsn media admin delete" on storage.objects;
+create policy "jsn media admin delete" on storage.objects
   for delete to authenticated
-  using (bucket_id = 'media' and public.is_admin());
+  using (bucket_id = 'jsn-media' and jsn.is_admin());
+
+-- ---------------------------------------------------------------------------
+-- Table privileges (RLS above decides which rows)
+-- ---------------------------------------------------------------------------
+grant select on jsn.works, jsn.clients, jsn.site_settings to anon;
+grant insert on jsn.inquiries to anon;
+grant select, insert, update, delete on all tables in schema jsn to authenticated;
+grant all on all tables in schema jsn to service_role;
+grant execute on function jsn.is_admin() to anon, authenticated, service_role;

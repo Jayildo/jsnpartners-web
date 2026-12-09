@@ -5,7 +5,7 @@ jsnpartners.co.kr 리뉴얼. 국문·영문 공개 사이트와 업체가 직접
 | 구성 | 사용 |
 |---|---|
 | 프레임워크 | Next.js 16 (App Router, Cache Components) · React 19 · Tailwind CSS 4 |
-| 데이터 / 로그인 / 이미지 | Supabase (Postgres + RLS, Auth, Storage `media` 버킷), 서울 리전 |
+| 데이터 / 로그인 / 이미지 | Supabase 공유 프로젝트 `others`(싱가포르) 안의 전용 스키마 `jsn`, Storage `jsn-media` 버킷, Auth |
 | 호스팅 | Vercel, 함수 리전 `icn1`(서울) |
 | 문의 알림 (선택) | Resend |
 
@@ -23,19 +23,19 @@ supabase/seed.sql      초기 데이터 (scripts/generate-seed.mts로 생성)
 proxy.ts               언어 리다이렉트(/ → /ko|/en), 관리자 세션 갱신
 ```
 
-권한은 DB의 RLS가 최종 판단한다. 공개 사용자는 공개된 콘텐츠 읽기와 문의 등록만 할 수 있고, `public.admins`에 등록된 계정만 수정·문의 열람이 가능하다.
+권한은 DB의 RLS가 최종 판단한다. 공개 사용자는 공개된 콘텐츠 읽기와 문의 등록만 할 수 있고, `jsn.admins`에 등록된 계정만 수정·문의 열람이 가능하다.
 
 ## 처음 설정
 
-1. Supabase 프로젝트 생성 (리전: Seoul `ap-northeast-2`)
-2. SQL Editor에서 `supabase/migrations/0001_init.sql` 실행 후 `supabase/seed.sql` 실행
+1. Supabase `others` 프로젝트 SQL Editor에서 `supabase/migrations/0001_init.sql`, `0002_expose_jsn_schema.sql`, `supabase/seed.sql` 순서로 실행 (적용 완료)
+   - 0002는 Data API 노출 스키마 목록에 `jsn`을 추가한다. 다른 앱 스키마를 새로 노출하면 이 목록도 함께 갱신할 것.
 3. Authentication → Users → **Add user**로 업체 관리자 계정 생성 (Auto Confirm 체크)
 4. 관리자 권한 부여:
    ```sql
-   insert into public.admins (user_id)
+   insert into jsn.admins (user_id)
    select id from auth.users where email = 'admin@example.com';
    ```
-5. Authentication → Sign In / Providers에서 **Allow new users to sign up** 끄기 (관리자 외 가입 차단)
+5. Auth는 같은 프로젝트의 다른 앱과 공유된다. 관리자 권한은 `jsn.admins`에 등록된 계정에만 있으므로 가입 설정은 건드리지 않는다.
 6. Vercel 프로젝트에 `.env.example`의 값 입력 후 배포
 7. 도메인 연결: Vercel에 `jsnpartners.co.kr` 추가 → DNS 레코드 변경 (Cafe24 도메인 관리)
 

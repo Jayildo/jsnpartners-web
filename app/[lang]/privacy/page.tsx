@@ -30,7 +30,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
     { h: "4. 제3자 제공", p: "회사는 정보주체의 동의 또는 법령에 근거한 경우를 제외하고 개인정보를 제3자에게 제공하지 않습니다." },
     {
       h: "5. 처리 위탁 및 국외 이전",
-      p: "회사는 홈페이지 운영을 위해 다음 업체에 개인정보 처리를 위탁합니다. Supabase Inc.(데이터베이스 저장, 저장 위치: 대한민국 서울 리전), Vercel Inc.(웹사이트 호스팅 및 문의 전송 처리, 미국). 이메일 알림을 사용하는 경우 Resend(이메일 발송, 미국)를 통해 문의 내용이 담당자에게 전달됩니다. 이전 항목은 1항과 같으며, 문의 접수 시 네트워크를 통해 전송됩니다.",
+      p: "회사는 홈페이지 운영을 위해 다음 업체에 개인정보 처리를 위탁합니다. Supabase Inc.(데이터베이스 저장, 저장 위치: 싱가포르), Vercel Inc.(웹사이트 호스팅 및 문의 전송 처리, 미국). 이메일 알림을 사용하는 경우 Resend(이메일 발송, 미국)를 통해 문의 내용이 담당자에게 전달됩니다. 국외로 이전되는 항목은 1항과 같으며, 문의 접수 시 네트워크를 통해 전송되어 위 보유 기간 동안 보관됩니다.",
     },
     { h: "6. 정보주체의 권리", p: "정보주체는 언제든지 개인정보 열람, 정정, 삭제, 처리 정지를 요구할 수 있으며, 아래 연락처로 요청하시면 지체 없이 조치합니다." },
     { h: "7. 파기 절차 및 방법", p: "보유 기간이 지난 개인정보는 데이터베이스에서 복구할 수 없는 방법으로 삭제합니다." },
@@ -45,7 +45,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
     { h: "2. Purpose", p: "We use this information only to review your inquiry, provide consultation, proposals and quotes, and keep a record of the inquiry." },
     { h: "3. Retention", p: "We keep inquiry data for one year after the inquiry has been handled and then delete it, unless the law requires a longer period." },
     { h: "4. Sharing", p: "We do not share personal information with third parties except with your consent or where required by law." },
-    { h: "5. Processors and transfers", p: "We use Supabase Inc. (database, stored in the Seoul region), Vercel Inc. (hosting and form processing, USA) and, if email alerts are enabled, Resend (email delivery, USA)." },
+    { h: "5. Processors and transfers", p: "We use Supabase Inc. (database, stored in Singapore), Vercel Inc. (hosting and form processing, USA) and, if email alerts are enabled, Resend (email delivery, USA)." },
     { h: "6. Your rights", p: "You may ask to access, correct, delete or stop the processing of your personal information at any time using the contact details below." },
     { h: "7. Deletion", p: "Data past its retention period is permanently deleted from our database." },
     { h: "8. Contact", p: `${officer ? `Privacy officer: ${officer} / ` : ""}Email: ${s.contact.email} / Phone: ${s.contact.phone}` },
