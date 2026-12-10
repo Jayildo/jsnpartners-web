@@ -13,6 +13,12 @@ export function WorkCard({ work, locale, dict, size = "md", priority }: { work: 
   return (
     <Link href={`/${locale}/works/${work.slug}`} className="group block">
       <div className={`relative overflow-hidden rounded-2xl bg-ink-3 ${size === "lg" ? "aspect-[4/3] md:aspect-[16/10]" : "aspect-[4/3]"}`}>
+        {!work.cover_url && (
+          // No real photo yet: a typographic cover instead of a stock image.
+          <div className="absolute inset-0 flex items-end bg-ink p-6 pt-14">
+            <p className="line-clamp-3 font-serif text-2xl leading-snug text-white/85 italic md:text-[1.7rem]">{title}</p>
+          </div>
+        )}
         {work.cover_url && (
           <Image
             src={work.cover_url}

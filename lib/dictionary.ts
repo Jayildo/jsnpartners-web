@@ -4,7 +4,7 @@ const ko = {
   meta: {
     title: "제이에스앤파트너스 | 컨퍼런스·기업행사·MICE 기획 운영",
     description:
-      "컨퍼런스, 기업행사, IR, Web3 서밋, 전시를 전략 수립부터 현장 운영까지 실행하는 이벤트 에이전시 JS & PARTNERS.",
+      "컨퍼런스, 시상식, 워크숍, 박람회, 지역축제까지. 원주를 기반으로 행사 기획과 현장 운영을 맡는 이벤트 에이전시 JS & PARTNERS.",
   },
   nav: {
     about: "회사 소개",
@@ -31,7 +31,7 @@ const ko = {
     kicker: "About us",
     title: "연사 섭외부터\n행사 뒤 결과 보고서까지",
     intro:
-      "롯데호텔 서울의 120명 규모 시상식도, 도쿄 마쿠하리 메세의 한국관 운영도 같은 팀이 맡았습니다.",
+      "롯데호텔 서울 볼룸의 R&D 어워즈도, 영월 실내체육관에 600여 명이 모인 강원 임업인 대상 시상식도, 강릉 1박 2일 워크숍도 같은 팀이 맡았습니다.",
     pillars: [
       { title: "기획 · 연출", body: "누가 오는 행사인지부터 정합니다. 그에 맞춰 순서와 무대 구성, 참석자가 머무는 시간을 짭니다." },
       { title: "운영 · 진행", body: "등록 데스크, VIP 응대, 세션 사이 전환까지 행사 당일 현장은 저희가 직접 챙깁니다." },
@@ -63,14 +63,62 @@ const ko = {
     title: "이런 행사를 맡고 있습니다",
     intro: "행사 성격이 달라도 챙길 건 비슷합니다. 장소, 사람, 제작물, 참석자 동선. 이걸 일정표 하나에 올려 관리합니다.",
     ask: "이 유형으로 문의",
+    more: "진행 이력 보기",
+    count: "건",
+    page: {
+      back: "서비스 전체",
+      handles: "이런 일을 맡습니다",
+      works: "진행 이력",
+      photos: "현장 사진",
+      empty: "공개된 진행 이력이 아직 없습니다.",
+      cta: "비슷한 행사를 준비 중이신가요?",
+      ctaButton: "이 유형으로 상담 요청",
+      others: "다른 서비스",
+    },
     items: [
-      { title: "컨퍼런스 · 국제회의", body: "프로그램, 연사, 등록, 무대, 현장 운영까지 통합 운영합니다." },
-      { title: "기업행사 · 시상식", body: "론칭, 시상식, 네트워킹 등 브랜드 메시지가 선명하게 남는 행사를 만듭니다." },
-      { title: "IR · 투자자 행사", body: "투자자와 파트너가 신뢰할 수 있는 발표 환경과 네트워킹 흐름을 설계합니다." },
-      { title: "Web3 · 블록체인 서밋", body: "블록체인, AI, Web3 커뮤니티를 위한 글로벌 서밋과 사이드 이벤트를 운영합니다." },
-      { title: "전시 · 박람회", body: "전시 부스, 박람회 운영에 필요한 공간, 제작물, 동선, 현장 인력을 관리합니다." },
-      { title: "현장 운영", body: "등록, 의전, VIP 케어, 통역, 운영 매뉴얼, 리허설로 현장 리스크를 줄입니다." },
-    ],
+      {
+        key: "conference",
+        title: "컨퍼런스 · 포럼",
+        body: "SMW 메타콘처럼 연사와 세션이 많은 행사. 등록 데스크와 세션 전환, 연사 응대를 맡습니다.",
+        lead: "연사가 열 명이 넘고 세션이 이틀씩 이어지는 행사는 시간표가 한 번 밀리면 끝까지 밀립니다. 등록부터 세션 사이 무대 전환, 연사 동선까지 분 단위 큐시트로 움직입니다. 코엑스 오디토리움에서 500여 명이 모인 SMW 메타콘 2025와 SMW 2026 현장을 운영했습니다.",
+        handles: ["참가자 등록 · 명찰", "세션 전환 · 무대 운영", "연사 · VIP 응대", "체험 부스 · 로비 공간"],
+      },
+      {
+        key: "ceremony",
+        title: "시상식 · 기념식",
+        body: "국민의례부터 표창, 기념 촬영까지 순서가 정해진 공식 행사. 내빈석과 수상자 동선을 챙깁니다.",
+        lead: "시상식과 기념식은 호명 하나, 순서 하나가 틀리면 바로 티가 납니다. 내빈 좌석표, 수상자 대기 위치, 상패 전달 순서까지 식순에 맞춰 준비합니다. 롯데호텔 서울 볼룸의 의료기기 R&D 어워즈부터 영월 실내체육관에 600여 명이 모인 강원 임업인 대상 시상식, 문막읍의 월남참전용사 기념비 제막식까지 맡았습니다.",
+        handles: ["식순 · 사회자", "내빈석 · 의전", "상패 · 수상자 동선", "무대 · LED · 음향"],
+      },
+      {
+        key: "workshop",
+        title: "워크숍 · 연수",
+        body: "1박 2일, 여러 장소를 옮겨 다니는 단체 일정. 버스와 숙소, 식사, 강의장을 한 번에 짭니다.",
+        lead: "워크숍은 강의보다 이동이 더 어렵습니다. 전세버스 배차, 식당 예약, 숙소 배정, 견학지 일정을 하나의 일정표로 맞춥니다. 강릉에서 임업인 130여 명의 1박 2일 워크숍을, 대구에서 원주 지역 교원들의 IB 교육 연수를 진행했습니다.",
+        handles: ["전세버스 · 이동 동선", "숙소 · 식사 예약", "강의장 · 강사 섭외", "견학 · 문화 일정"],
+      },
+      {
+        key: "fair",
+        title: "박람회 · 마켓 · 전시",
+        body: "부스 여러 개가 한 공간에 들어가는 행사. 배치도와 부스 시공, 참관객 동선, 참여 이벤트까지.",
+        lead: "부스가 많아질수록 참관객은 어디로 가야 할지 헷갈립니다. 공간 배치도를 먼저 그리고, 그 위에 동선과 안내물, 참여 이벤트를 얹습니다. 한라대학교 외국인 유학생 취업박람회에서는 상담 부스 8곳과 스탬프 투어를, 브릿G마켓에서는 AK플라자 원주점 앞 광장에 여성기업 18개사의 판매 부스를 세웠습니다.",
+        handles: ["공간 배치도 · 부스 시공", "안내물 · 리플릿", "스탬프 투어 · 참여 이벤트", "참여 기업 응대"],
+      },
+      {
+        key: "festival",
+        title: "지역축제 · 체육대회",
+        body: "주민 수백 명이 모이는 야외 행사와 체육대회. 천막과 무대, 공연팀, 경품 추첨까지 준비합니다.",
+        lead: "야외 행사는 날씨가 가장 큰 변수입니다. 단구동 주민화합 걷기 대행진은 비 예보에 맞춰 캐노피 천막과 무대를 다시 짰고, 주민 500여 명이 천막 아래에서 공연을 봤습니다. 실내 체육대회는 팀별 좌석과 응원 구역부터 나누고 시작합니다.",
+        handles: ["천막 · 무대 · 음향 설치", "공연팀 섭외", "팀 구성 · 레크리에이션", "경품 · 기념품"],
+      },
+      {
+        key: "party",
+        title: "파티 · 웨딩",
+        body: "네트워킹 파티부터 야외 결혼식까지 분위기가 중요한 행사. 공간 연출과 케이터링, 식순을 맞춥니다.",
+        lead: "세빛섬에서 열린 Korea Blockchain Week 오프닝 파티와 원주 오크밸리 펜션 마당의 야외 결혼식. 규모는 달라도 공간이 곧 연출입니다. 조명과 테이블, 케이터링, 20분짜리 식순과 식순지 디자인까지 그 공간에 맞춥니다.",
+        handles: ["공간 연출 · 장식", "케이터링 · 테이블 세팅", "식순 · 사회", "인쇄물 디자인"],
+      },
+    ] satisfies { key: WorkCategory; title: string; body: string; lead: string; handles: string[] }[],
   },
   works: {
     kicker: "Selected Works",
@@ -118,7 +166,7 @@ const ko = {
   form: {
     steps: ["행사 정보", "연락처", "요청 내용"],
     eventType: "행사 유형",
-    eventTypes: ["컨퍼런스 / 국제회의", "기업행사 / 시상식", "IR / 투자자 행사", "Web3 / 블록체인 서밋", "전시 / 박람회", "기타"],
+    eventTypes: ["컨퍼런스 · 포럼", "시상식 · 기념식", "워크숍 · 연수", "박람회 · 마켓 · 전시", "지역축제 · 체육대회", "파티 · 웨딩", "기타"],
     attendees: "예상 참가 인원",
     attendeeOptions: ["~50명", "50~200명", "200~500명", "500명 이상", "미정"],
     budget: "예산 범위",
@@ -158,12 +206,12 @@ const ko = {
   mobileBar: { call: "전화 문의", inquiry: "상담 요청" },
   notFound: { title: "페이지를 찾을 수 없습니다", home: "홈으로" },
   categories: {
-    conference: "컨퍼런스 / 국제회의",
-    corporate: "기업행사",
-    ir: "IR / 투자자 행사",
-    web3: "Web3 / 블록체인",
-    exhibition: "전시 / 박람회",
-    other: "기타",
+    conference: "컨퍼런스 · 포럼",
+    ceremony: "시상식 · 기념식",
+    workshop: "워크숍 · 연수",
+    fair: "박람회 · 마켓",
+    festival: "지역축제 · 체육대회",
+    party: "파티 · 웨딩",
   } satisfies Record<WorkCategory, string>,
 };
 
@@ -173,7 +221,7 @@ const en: Dictionary = {
   meta: {
     title: "JS & PARTNERS | Conference, Corporate Event & MICE Agency in Korea",
     description:
-      "JS & PARTNERS plans and runs conferences, corporate events, IR, Web3 summits and exhibitions in Korea and abroad, from strategy to on-site operations.",
+      "Conferences, awards, workshops, fairs and community festivals. JS & PARTNERS is a Wonju-based agency that plans events and runs them on site.",
   },
   nav: {
     about: "About",
@@ -200,7 +248,7 @@ const en: Dictionary = {
     kicker: "About us",
     title: "From booking speakers\nto the post-event report",
     intro:
-      "A 120-guest awards ceremony at Lotte Hotel Seoul and the Korea Pavilion at Makuhari Messe in Tokyo were run by the same team.",
+      "An R&D awards ceremony in a Lotte Hotel Seoul ballroom, a forestry awards day for 600 in a Yeongwol sports hall, a two-day workshop in Gangneung: the same team ran them all.",
     pillars: [
       { title: "Planning & creative", body: "We start with who is coming. The running order, stage layout and how long guests stay all follow from that." },
       { title: "Operations", body: "Registration desk, VIP guests, changeovers between sessions: on the day, we run the floor ourselves." },
@@ -232,13 +280,61 @@ const en: Dictionary = {
     title: "Events we run",
     intro: "Different events, similar checklists: venue, people, production, attendee flow. We keep all of it on one schedule.",
     ask: "Ask about this",
+    more: "See past events",
+    count: "",
+    page: {
+      back: "All services",
+      handles: "What we handle",
+      works: "Past events",
+      photos: "On site",
+      empty: "No published events yet.",
+      cta: "Planning something similar?",
+      ctaButton: "Ask about this type of event",
+      others: "Other services",
+    },
     items: [
-      { title: "Conferences & Congresses", body: "Program, speakers, registration, staging and on-site operations under one roof." },
-      { title: "Corporate Events & Awards", body: "Launches, award ceremonies and networking events that make the brand message stick." },
-      { title: "IR & Investor Events", body: "Presentation settings and networking flows that investors and partners can trust." },
-      { title: "Web3 & Blockchain Summits", body: "Global summits and side events for the blockchain, AI and Web3 communities." },
-      { title: "Exhibitions & Trade Shows", body: "Space, production, visitor flow and on-site staff for booths and pavilions." },
-      { title: "On-site Operations", body: "Registration, protocol, VIP care, interpretation, run sheets and rehearsals." },
+      {
+        key: "conference",
+        title: "Conferences & Forums",
+        body: "Events with many speakers and packed sessions, like SMW METACON. We run registration, changeovers and speaker care.",
+        lead: "When a programme has a dozen speakers over two days, one late session pushes back everything after it. Registration, stage changeovers and speaker movements all run on a minute-by-minute cue sheet. We ran the floor at SMW METACON 2025, with 500 attendees in the COEX Auditorium, and at SMW 2026.",
+        handles: ["Registration & badges", "Session changeovers", "Speaker & VIP care", "Experience booths & lobby"],
+      },
+      {
+        key: "ceremony",
+        title: "Awards & Ceremonies",
+        body: "Formal events with a fixed running order, from the national salute to the group photo. We handle VIP seating and winner flow.",
+        lead: "At an awards ceremony one wrong name or skipped step shows immediately. VIP seating, where winners wait and the order plaques are handed over all follow the running order. We have run the Medical Device R&D Awards in a Lotte Hotel Seoul ballroom, the Gangwon Forestry Awards for 600 guests in a Yeongwol sports hall, and a Vietnam War veterans memorial unveiling in Munmak.",
+        handles: ["Running order & MC", "VIP seating & protocol", "Plaques & winner flow", "Stage, LED & sound"],
+      },
+      {
+        key: "workshop",
+        title: "Workshops & Study Trips",
+        body: "Two-day group programmes across several venues. Coaches, rooms, meals and lecture halls on one plan.",
+        lead: "In a workshop, moving people is harder than the lectures. Coach schedules, restaurant bookings, room allocation and site visits go on one timetable. We ran a two-day workshop for 130 foresters in Gangneung and an IB teaching study trip to Daegu for teachers from Wonju.",
+        handles: ["Coaches & transfers", "Rooms & meals", "Lecture halls & speakers", "Site visits & culture"],
+      },
+      {
+        key: "fair",
+        title: "Fairs, Markets & Exhibitions",
+        body: "Many booths in one space. Floor plan, booth build, visitor flow and engagement activities.",
+        lead: "The more booths there are, the easier it is for visitors to get lost. We draw the floor plan first, then add the visitor route, signage and activities on top. At Halla University's career fair for international students we set up eight advice zones and a stamp tour; for the Brit-G Market we built sales booths for 18 women-led companies on the plaza outside AK Plaza Wonju.",
+        handles: ["Floor plan & booth build", "Signage & leaflets", "Stamp tours & activities", "Exhibitor support"],
+      },
+      {
+        key: "festival",
+        title: "Community Festivals & Sports Days",
+        body: "Outdoor events and sports days for hundreds of residents. Tents, stage, performers and prize draws.",
+        lead: "Weather is the biggest risk outdoors. For the Dangu-dong community walk we rebuilt the canopy tents and stage around a rain forecast, and 500 residents watched the show under cover. Indoor sports days start with team seating and cheering zones.",
+        handles: ["Tents, stage & sound", "Performers", "Teams & games", "Prizes & giveaways"],
+      },
+      {
+        key: "party",
+        title: "Parties & Weddings",
+        body: "From networking parties to outdoor weddings, events where atmosphere matters. Styling, catering and running order.",
+        lead: "A Korea Blockchain Week opening party at Some Sevit, and an outdoor wedding in the garden of a pension at Oak Valley, Wonju. Different sizes, but in both the venue sets the mood. Lighting, tables, catering, a 20-minute ceremony and its printed programme all fit the space.",
+        handles: ["Styling & decor", "Catering & table setting", "Running order & MC", "Print design"],
+      },
     ],
   },
   works: {
@@ -287,7 +383,7 @@ const en: Dictionary = {
   form: {
     steps: ["The event", "Your details", "Your request"],
     eventType: "Event type",
-    eventTypes: ["Conference / Congress", "Corporate event / Awards", "IR / Investor event", "Web3 / Blockchain summit", "Exhibition / Trade show", "Other"],
+    eventTypes: ["Conference / Forum", "Awards / Ceremony", "Workshop / Study trip", "Fair / Market / Exhibition", "Festival / Sports day", "Party / Wedding", "Other"],
     attendees: "Expected attendance",
     attendeeOptions: ["Up to 50", "50–200", "200–500", "500+", "Not sure yet"],
     budget: "Budget range (KRW)",
@@ -327,12 +423,12 @@ const en: Dictionary = {
   mobileBar: { call: "Call", inquiry: "Inquiry" },
   notFound: { title: "Page not found", home: "Back to home" },
   categories: {
-    conference: "Conference",
-    corporate: "Corporate event",
-    ir: "IR / Investor",
-    web3: "Web3 / Blockchain",
-    exhibition: "Exhibition",
-    other: "Other",
+    conference: "Conference & Forum",
+    ceremony: "Awards & Ceremony",
+    workshop: "Workshop",
+    fair: "Fair & Market",
+    festival: "Festival & Sports day",
+    party: "Party & Wedding",
   },
 };
 

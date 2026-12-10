@@ -2,7 +2,7 @@ export const LOCALES = ["ko", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "ko";
 
-export const WORK_CATEGORIES = ["conference", "corporate", "ir", "web3", "exhibition", "other"] as const;
+export const WORK_CATEGORIES = ["conference", "ceremony", "workshop", "fair", "festival", "party"] as const;
 export type WorkCategory = (typeof WORK_CATEGORIES)[number];
 
 export type Work = {

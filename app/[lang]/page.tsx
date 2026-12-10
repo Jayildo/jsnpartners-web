@@ -25,7 +25,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const firstStat = settings.stats[0];
   const clients = companies.filter((c) => (c.kind ?? "client") === "client");
   const partners = companies.filter((c) => c.kind === "partner");
-  const otherIndex = dict.form.eventTypes.length - 1;
   const fields = dict.network.fields;
 
   return (
@@ -159,19 +158,39 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className="container-x">
           <SectionHeading kicker={dict.services.kicker} title={dict.services.title} intro={dict.services.intro} />
           <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {dict.services.items.map((item, i) => (
-              <li key={item.title} className="reveal flex flex-col rounded-3xl border border-line bg-paper p-7 md:p-8">
-                <span className="font-serif text-2xl text-gold-dark italic">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-5 text-xl font-bold tracking-tight">{item.title}</h3>
-                <p className="mt-3 flex-1 leading-relaxed text-ink/65">{item.body}</p>
-                <Link
-                  href={`/${lang}/contact?type=${Math.min(i, otherIndex)}#form`}
-                  className="mt-6 self-start text-sm font-semibold text-ink/45 underline-offset-4 transition-colors hover:text-ink hover:underline"
-                >
-                  {dict.services.ask} →
-                </Link>
-              </li>
-            ))}
+            {dict.services.items.map((item, i) => {
+              const inCategory = works.filter((w) => w.category === item.key);
+              const cover = inCategory.find((w) => w.cover_url)?.cover_url;
+              return (
+                <li key={item.key} className="reveal">
+                  <Link
+                    href={`/${lang}/services/${item.key}`}
+                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-paper transition-colors hover:border-ink/40"
+                  >
+                    {cover && (
+                      <div className="relative aspect-[16/9] overflow-hidden bg-paper-2">
+                        <Image
+                          src={cover}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+                        />
+                      </div>
+                    )}
+                    <div className="flex flex-1 flex-col p-7 md:p-8">
+                      <span className="font-serif text-2xl text-gold-dark italic">{String(i + 1).padStart(2, "0")}</span>
+                      <h3 className="mt-4 text-xl font-bold tracking-tight">{item.title}</h3>
+                      <p className="mt-3 flex-1 leading-relaxed text-ink/65">{item.body}</p>
+                      <span className="mt-6 text-sm font-semibold text-ink/50 transition-colors group-hover:text-ink">
+                        {dict.services.more}
+                        {inCategory.length > 0 && ` · ${inCategory.length}${dict.services.count}`} →
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
