@@ -248,12 +248,12 @@ export const DEFAULT_SETTINGS: SiteSettings = {
       en: "Conference · Corporate · IR · Web3 · MICE",
     },
     title: {
-      ko: "검증된 파트너와 함께,\n행사의 처음부터 끝까지",
-      en: "Every event, end to end,\nwith partners we trust.",
+      ko: "무대, 영상, 통역 업체를\n따로 찾지 않으셔도 됩니다",
+      en: "No need to hire staging, video\nand interpreters separately.",
     },
     subtitle: {
-      ko: "JS & PARTNERS는 컨퍼런스, 기업행사, IR, Web3 서밋, 전시를 기획하고 무대·영상·제작·통역 분야의 전문 파트너들과 함께 현장을 완성하는 이벤트 에이전시입니다.",
-      en: "JS & PARTNERS plans conferences, corporate events, IR, Web3 summits and exhibitions, and delivers them with specialist partners in staging, AV, production and interpretation.",
+      ko: "Seoul Meta Week, Korea Blockchain Week 오프닝 파티, 범부처 의료기기 R&D 어워즈. 기획은 저희가 하고, 현장은 오래 손발 맞춘 협력사들과 함께 운영했습니다.",
+      en: "Seoul Meta Week, the Korea Blockchain Week opening party, the Medical Device R&D Awards. We plan the event and run it on site with partners we have worked with for years.",
     },
     image_url: "/seed/seoul-meta-week-2025.jpg",
   },

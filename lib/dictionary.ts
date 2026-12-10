@@ -29,9 +29,9 @@ const ko = {
   },
   about: {
     kicker: "About us",
-    title: "행사의 목적에서 시작해\n현장의 마지막 순간까지",
+    title: "연사 섭외부터\n행사 뒤 결과 보고서까지",
     intro:
-      "JS & PARTNERS는 컨퍼런스, 기업행사, IR, Web3 서밋, 전시를 기획하고 운영하는 이벤트 에이전시입니다. 국내외 주최사의 행사를 전략 수립부터 현장 운영, 결과 보고까지 직접 책임집니다.",
+      "롯데호텔 서울의 120명 규모 시상식도, 도쿄 마쿠하리 메세의 한국관 운영도 같은 팀이 맡았습니다.",
     pillars: [
       { title: "기획 · 연출", body: "행사 목적과 대상에 맞춰 프로그램, 연출 콘셉트, 참가자 경험을 설계합니다." },
       { title: "운영 · 진행", body: "등록, 의전, VIP 케어, 세션 운영까지 현장을 총괄하고 리스크를 관리합니다." },
@@ -41,9 +41,9 @@ const ko = {
   },
   network: {
     kicker: "How we work",
-    title: "JS & PARTNERS가 중심을 잡고,\n분야별 전문 파트너가 함께 만듭니다",
+    title: "현장은 협력사와 함께,\n연락 창구는 저희 한 곳",
     intro:
-      "행사 하나에는 무대, 영상, 제작, 통역, 케이터링 등 여러 전문 분야가 필요합니다. JS & PARTNERS가 총괄 PM으로서 반복 협업으로 검증된 파트너들을 하나의 팀처럼 움직입니다.",
+      "행사 하나에 무대, 영상, 통역, 케이터링 업체가 따로 붙습니다. 업체마다 일정을 맞추고 서로 조율하는 일은 저희가 합니다.",
     hub: "총괄 PM · 기획 · 현장 운영",
     fields: ["무대 · 음향 · 조명", "LED · 영상 · 중계", "공간 · 베뉴", "제작물 · 사인", "통역 · 의전", "케이터링", "등록 · IT 시스템", "촬영 · 기록"],
     points: [
@@ -60,8 +60,8 @@ const ko = {
   },
   services: {
     kicker: "Services",
-    title: "어떤 행사든, 한 팀이 처음부터 끝까지",
-    intro: "목적과 규모에 맞춰 프로그램, 공간, 운영 인력, 제작물, 참가자 동선을 하나의 실행 계획으로 묶습니다.",
+    title: "이런 행사를 맡고 있습니다",
+    intro: "행사 성격이 달라도 챙길 건 비슷합니다. 장소, 사람, 제작물, 참석자 동선. 이걸 일정표 하나에 올려 관리합니다.",
     ask: "이 유형으로 문의",
     items: [
       { title: "컨퍼런스 · 국제회의", body: "프로그램, 연사, 등록, 무대, 현장 운영까지 통합 운영합니다." },
@@ -198,9 +198,9 @@ const en: Dictionary = {
   },
   about: {
     kicker: "About us",
-    title: "From the purpose of the event\nto its very last moment",
+    title: "From booking speakers\nto the post-event report",
     intro:
-      "JS & PARTNERS is an event agency that plans and runs conferences, corporate events, IR, Web3 summits and exhibitions. We take direct responsibility for events in Korea and abroad, from strategy to on-site operations and the final report.",
+      "A 120-guest awards ceremony at Lotte Hotel Seoul and the Korea Pavilion at Makuhari Messe in Tokyo were run by the same team.",
     pillars: [
       { title: "Planning & creative", body: "Program, creative concept and attendee experience designed around the purpose and audience of the event." },
       { title: "Operations", body: "Registration, protocol, VIP care and session management, with one team in charge of the floor and its risks." },
@@ -210,9 +210,9 @@ const en: Dictionary = {
   },
   network: {
     kicker: "How we work",
-    title: "We lead the project.\nSpecialist partners build it with us.",
+    title: "Partners on the floor.\nOne point of contact: us.",
     intro:
-      "A single event needs staging, AV, production, interpretation, catering and more. As the lead project manager, JS & PARTNERS runs a network of partners proven over many projects as one team.",
+      "One event brings in separate vendors for staging, video, interpretation and catering. We handle their schedules and the coordination between them.",
     hub: "Lead PM · Planning · On-site operations",
     fields: ["Staging · Sound · Lighting", "LED · Video · Streaming", "Venues", "Production · Signage", "Interpretation · Protocol", "Catering", "Registration · IT", "Photo · Video coverage"],
     points: [
@@ -229,8 +229,8 @@ const en: Dictionary = {
   },
   services: {
     kicker: "Services",
-    title: "One team, from first brief to final applause",
-    intro: "We bring program, venue, staffing, production and attendee flow together into a single execution plan.",
+    title: "Events we run",
+    intro: "Different events, similar checklists: venue, people, production, attendee flow. We keep all of it on one schedule.",
     ask: "Ask about this",
     items: [
       { title: "Conferences & Congresses", body: "Program, speakers, registration, staging and on-site operations under one roof." },
