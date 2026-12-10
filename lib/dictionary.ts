@@ -26,6 +26,7 @@ const ko = {
     unsure: "아직 정하지 않았어요",
     call: "전화로 바로 상담",
     featured: "대표 프로젝트",
+    scroll: "스크롤",
   },
   about: {
     kicker: "About us",
@@ -243,6 +244,7 @@ const en: Dictionary = {
     unsure: "Not sure yet",
     call: "Call us now",
     featured: "Featured project",
+    scroll: "Scroll",
   },
   about: {
     kicker: "About us",

@@ -43,9 +43,9 @@ function ChipGroup({
 
 function Step({ n, title }: { n: number; title: string }) {
   return (
-    <div className="flex items-center gap-3 border-b border-white/10 pb-3">
-      <span className="flex h-7 w-7 items-center justify-center bg-gold text-xs font-bold text-ink">{n}</span>
-      <h3 className="font-bold tracking-tight">{title}</h3>
+    <div className="flex items-baseline gap-4 border-b border-white/15 pb-3">
+      <span className="font-serif text-3xl leading-none text-gold italic">0{n}</span>
+      <h3 className="text-lg font-extrabold tracking-tight">{title}</h3>
     </div>
   );
 }
@@ -94,7 +94,7 @@ export function InquiryForm({
         const data = new FormData(e.currentTarget);
         startTransition(() => action(data));
       }}
-      className="space-y-8 border border-white/10 bg-white/[0.03] p-6 md:p-10"
+      className="space-y-8"
     >
       <input type="hidden" name="locale" value={locale} />
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">

@@ -56,7 +56,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
   return (
     <section className="pb-28 pt-32 md:pt-40">
       <div className="container-x max-w-3xl">
-        <h1 className="text-4xl font-extrabold tracking-[-0.04em] md:text-6xl">{lang === "ko" ? "개인정보처리방침" : "Privacy Policy"}</h1>
+        <h1 className="text-[clamp(2.4rem,6vw,4.5rem)] leading-[1] font-extrabold tracking-[-0.045em]">{lang === "ko" ? "개인정보처리방침" : "Privacy Policy"}</h1>
         <p className="mt-5 text-white/70">
           {lang === "ko"
             ? `${company}(이하 "회사")는 개인정보 보호법에 따라 정보주체의 개인정보를 보호하고 관련 고충을 원활하게 처리하기 위해 다음과 같이 개인정보처리방침을 수립·공개합니다.`

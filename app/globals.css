@@ -217,15 +217,18 @@
 }
 
 .site .field {
-  border-color: rgb(255 255 255 / 0.18);
-  background: rgb(255 255 255 / 0.04);
+  border: none;
+  border-bottom: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 0;
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
   color: #fff;
   caret-color: var(--color-gold);
-  border-radius: 0.5rem;
 }
 .site .field:focus {
-  border-color: var(--color-gold);
-  box-shadow: 0 0 0 1px var(--color-gold);
+  border-bottom-color: var(--color-gold);
+  box-shadow: none;
 }
 .site .field::placeholder {
   color: rgb(255 255 255 / 0.62);
@@ -278,6 +281,41 @@
   animation: hero-progress 5.6s linear forwards;
 }
 
+.rise {
+  animation: rise 1s var(--ease-out-expo) both;
+}
+.rise-2 { animation-delay: 0.12s; }
+.rise-3 { animation-delay: 0.24s; }
+.rise-4 { animation-delay: 0.4s; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.scroll-cue {
+  transform-origin: top;
+  animation: cue 1.6s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
 @keyframes hero-progress {
   from {
     width: 0%;
@@ -328,5 +366,9 @@
   .hero-progress {
     animation: none;
     width: 100%;
+  }
+  .rise,
+  .scroll-cue {
+    animation: none;
   }
 }

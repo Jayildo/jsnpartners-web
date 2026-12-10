@@ -38,25 +38,23 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
   const item = items[index];
   const works = (await getPublishedWorks()).filter((w) => w.category === category);
 
-  // A photo strip drawn from every event in this category: covers first, then gallery shots.
   const photos = [...works.map((w) => w.cover_url), ...works.flatMap((w) => w.gallery.slice(0, 3))]
     .filter((src): src is string => Boolean(src))
     .slice(0, 6);
   const heroPhoto = photos[0];
+  const rest = photos.slice(1);
 
   return (
     <>
-      <section className="relative overflow-hidden bg-void pb-16 pt-32 text-white md:pb-24 md:pt-44">
-        {heroPhoto && <Image src={heroPhoto} alt="" fill priority sizes="100vw" className="object-cover brightness-[0.45]" />}
-        <div className="absolute inset-0 bg-gradient-to-t from-void via-void/75 to-void/45" />
-        <div className="container-x relative">
-          <Link href={`/${lang}#services`} className="text-sm font-semibold text-white/70 hover:text-gold">
+      <section className="grid min-h-[100svh] bg-void lg:grid-cols-2">
+        <div className="flex flex-col justify-end px-[clamp(1.25rem,4vw,3rem)] pt-32 pb-12 md:pt-40 md:pb-16">
+          <Link href={`/${lang}/services`} className="text-sm font-bold tracking-[0.16em] text-gold uppercase">
             ← {dict.services.page.back}
           </Link>
-          <p className="mt-8 font-serif text-4xl text-gold italic">{String(index + 1).padStart(2, "0")}</p>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.04em] md:text-7xl">{item.title}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-white/80">{item.lead}</p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <p className="mt-8 font-serif text-[clamp(4rem,8vw,7rem)] leading-none text-gold italic">{String(index + 1).padStart(2, "0")}</p>
+          <h1 className="mt-2 text-[clamp(2.6rem,5vw,4.75rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">{item.title}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{item.lead}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href={`/${lang}/contact?type=${index}#form`} className="btn btn-gold sm:px-8">
               {dict.services.page.ctaButton} →
             </Link>
@@ -68,77 +66,79 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
             )}
           </div>
         </div>
+        <div className="relative min-h-[52vh] bg-void-3 lg:min-h-full">
+          {heroPhoto && <Image src={heroPhoto} alt="" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-transparent lg:from-black/50" />
+        </div>
       </section>
 
-      <section className="py-20 md:py-28">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="kicker">{dict.services.page.handles}</h2>
-            <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
-              {item.handles.map((h) => (
-                <li key={h} className="flex items-center gap-3 py-4 text-lg font-medium">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </div>
-          {photos.length > 0 && (
-            <div className="lg:col-span-8">
-              <h2 className="kicker">{dict.services.page.photos}</h2>
-              <div className="mt-6 grid grid-cols-2 gap-1.5 md:grid-cols-3">
-                {photos.map((src, i) => (
-                  <div key={`${src}-${i}`} className="relative aspect-[4/3] overflow-hidden bg-void-3">
-                    <Image src={src} alt="" fill sizes="(min-width: 768px) 28vw, 50vw" className="object-cover" />
-                  </div>
-                ))}
+      <section className="grid lg:grid-cols-12">
+        <div className="border-b border-white/15 px-[clamp(1.25rem,4vw,3rem)] py-12 lg:col-span-4 lg:border-r lg:border-b-0 lg:py-16">
+          <h2 className="kicker">{dict.services.page.handles}</h2>
+          <ol className="mt-6 border-t border-white/15">
+            {item.handles.map((h, i) => (
+              <li key={h} className="flex items-baseline gap-4 border-b border-white/15 py-4 text-lg font-bold">
+                <span className="font-serif text-xl text-gold italic">{String(i + 1).padStart(2, "0")}</span>
+                {h}
+              </li>
+            ))}
+          </ol>
+        </div>
+        {rest.length > 0 && (
+          <div className="space-y-3 px-3 py-3 lg:col-span-8">
+            <h2 className="sr-only">{dict.services.page.photos}</h2>
+            {rest.map((src, i) => (
+              <div key={`${src}-${i}`} className={`relative overflow-hidden bg-void-3 ${i % 2 === 0 ? "ml-0 aspect-[16/10] lg:mr-[12%]" : "aspect-[16/9] lg:ml-[18%]"}`}>
+                <Image src={src} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
               </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section id="works" className="scroll-mt-28 border-t border-white/10 bg-void-2 py-20 md:py-28">
-        <div className="container-x">
-          <h2 className="text-3xl font-extrabold tracking-tight md:text-5xl">
-            {dict.services.page.works} <span className="text-gold">{works.length}</span>
-          </h2>
-          {works.length ? (
-            <div className="mt-12 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
-              {works.map((w) => (
-                <div key={w.id}>
-                  <WorkCard work={w} locale={lang} dict={dict} />
-                  {field(w, "summary", lang) && <p className="mt-3 px-1 leading-relaxed text-white/70">{field(w, "summary", lang)}</p>}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-10 text-white/70">{dict.services.page.empty}</p>
-          )}
-        </div>
-      </section>
-
-      <section className="py-20 md:py-24">
-        <div className="container-x">
-          <div className="flex flex-col items-start gap-5 border border-gold/40 bg-gold/10 p-8 md:flex-row md:items-center md:justify-between md:p-12">
-            <p className="text-xl font-extrabold md:text-3xl">{dict.services.page.cta}</p>
-            <Link href={`/${lang}/contact?type=${index}#form`} className="btn btn-gold shrink-0">
-              {dict.services.page.ctaButton} →
-            </Link>
+            ))}
           </div>
-          <h2 className="kicker mt-20">{dict.services.page.others}</h2>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {items
-              .filter((s) => s.key !== category)
-              .map((s) => (
-                <li key={s.key}>
-                  <Link href={`/${lang}/services/${s.key}`} className="inline-block rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-gold hover:text-gold">
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-          </ul>
+        )}
+      </section>
+
+      <section id="works" className="scroll-mt-28 border-t border-white/15 bg-void-2 py-16 md:py-24">
+        <div className="px-[clamp(1.25rem,4vw,3rem)]">
+          <h2 className="text-[clamp(2rem,4vw,3.5rem)] font-extrabold tracking-tight">
+            {dict.services.page.works} <span className="font-serif text-gold italic">{works.length}</span>
+          </h2>
         </div>
+        {works.length ? (
+          <div className="mt-8 grid grid-cols-1 items-start gap-8 px-3 sm:grid-cols-2 lg:grid-cols-3">
+            {works.map((w, i) => (
+              <div key={w.id}>
+                <WorkCard work={w} locale={lang} dict={dict} tall={i % 3 === 0} />
+                {field(w, "summary", lang) && <p className="mt-3 px-1 leading-relaxed text-white/70">{field(w, "summary", lang)}</p>}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-10 px-[clamp(1.25rem,4vw,3rem)] text-white/70">{dict.services.page.empty}</p>
+        )}
+      </section>
+
+      <section className="bg-gold px-[clamp(1.25rem,4vw,3rem)] py-16 text-ink md:py-20">
+        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <p className="max-w-3xl text-[clamp(2rem,4.5vw,3.75rem)] leading-[1] font-extrabold tracking-[-0.04em]">{dict.services.page.cta}</p>
+          <Link href={`/${lang}/contact?type=${index}#form`} className="btn btn-dark shrink-0">
+            {dict.services.page.ctaButton} →
+          </Link>
+        </div>
+      </section>
+
+      <section className="py-12">
+        <h2 className="kicker px-[clamp(1.25rem,4vw,3rem)]">{dict.services.page.others}</h2>
+        <ul className="mt-4 border-b border-white/15">
+          {items
+            .filter((s) => s.key !== category)
+            .map((s) => (
+              <li key={s.key} className="border-t border-white/15">
+                <Link href={`/${lang}/services/${s.key}`} className="flex items-baseline justify-between gap-6 px-[clamp(1.25rem,4vw,3rem)] py-5 hover:text-gold">
+                  <span className="text-2xl font-extrabold tracking-tight md:text-3xl">{s.title}</span>
+                  <span className="font-serif text-xl text-gold italic">{String(items.findIndex((x) => x.key === s.key) + 1).padStart(2, "0")}</span>
+                </Link>
+              </li>
+            ))}
+        </ul>
       </section>
     </>
   );

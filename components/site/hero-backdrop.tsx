@@ -41,8 +41,14 @@ export function HeroBackdrop({ images }: { images: { src: string }[] }) {
           className={`object-cover transition-opacity duration-1000 ease-out ${i === index ? "opacity-100" : "opacity-0"}`}
         />
       ))}
+      {images.length > 1 && (
+        <p className="absolute top-24 right-[clamp(1.25rem,4vw,3rem)] z-20 font-serif text-2xl text-gold italic md:top-28">
+          {String(index + 1).padStart(2, "0")}
+          <span className="text-white/45"> / {String(images.length).padStart(2, "0")}</span>
+        </p>
+      )}
       {!reduced && images.length > 1 && (
-        <div className="absolute inset-x-0 bottom-16 z-20 h-[3px] bg-white/15 lg:bottom-0">
+        <div className="absolute inset-x-0 bottom-[4.75rem] z-20 h-[3px] bg-white/15 lg:bottom-0">
           <div key={index} className="hero-progress h-full bg-gold" />
         </div>
       )}

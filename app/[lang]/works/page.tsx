@@ -24,10 +24,12 @@ export default async function WorksPage({ params }: PageProps<"/[lang]/works">) 
 
   return (
     <section className="pb-28 pt-32 md:pt-40">
-      <div className="container-x">
+      <div className="px-[clamp(1.25rem,4vw,3rem)]">
         <p className="kicker">{dict.works.kicker}</p>
-        <h1 className="mt-4 text-5xl font-extrabold tracking-[-0.045em] md:text-7xl">{dict.works.indexTitle}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-white/70">{dict.works.indexIntro}</p>
+        <h1 className="mt-4 max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.94] font-extrabold tracking-[-0.05em]">{dict.works.indexTitle}</h1>
+        <p className="mt-5 max-w-xl text-lg text-white/70">{dict.works.indexIntro}</p>
+      </div>
+      <div className="px-3">
         <WorksBrowser works={works} locale={lang} dict={dict} />
       </div>
     </section>
