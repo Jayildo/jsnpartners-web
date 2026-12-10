@@ -23,11 +23,11 @@ export default async function WorksPage({ params }: PageProps<"/[lang]/works">) 
   const works = await getPublishedWorks();
 
   return (
-    <section className="pb-28 pt-32 md:pt-44">
+    <section className="pb-28 pt-32 md:pt-40">
       <div className="container-x">
         <p className="kicker">{dict.works.kicker}</p>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-6xl">{dict.works.indexTitle}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-ink/65">{dict.works.indexIntro}</p>
+        <h1 className="mt-4 text-5xl font-extrabold tracking-[-0.045em] md:text-7xl">{dict.works.indexTitle}</h1>
+        <p className="mt-5 max-w-2xl text-lg text-white/70">{dict.works.indexIntro}</p>
         <WorksBrowser works={works} locale={lang} dict={dict} />
       </div>
     </section>

@@ -1,9 +1,9 @@
-export function SectionHeading({ kicker, title, intro, dark, className = "" }: { kicker: string; title: string; intro?: string; dark?: boolean; className?: string }) {
+export function SectionHeading({ kicker, title, intro, className = "" }: { kicker: string; title: string; intro?: string; className?: string }) {
   return (
     <div className={`max-w-3xl ${className}`}>
       <p className="kicker">{kicker}</p>
-      <h2 className={`mt-3 text-3xl font-bold leading-tight tracking-tight md:text-5xl ${dark ? "text-white" : ""}`}>{title}</h2>
-      {intro && <p className={`mt-5 text-lg leading-relaxed ${dark ? "text-white/65" : "text-ink/65"}`}>{intro}</p>}
+      <h2 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] whitespace-pre-line text-white md:text-6xl">{title}</h2>
+      {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">{intro}</p>}
     </div>
   );
 }

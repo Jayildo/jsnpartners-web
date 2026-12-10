@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: "#faf8f3",
+  themeColor: "#050506",
 };
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[lang]">) {
@@ -47,9 +47,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const settings = await getSiteSettings();
 
   return (
-    <html lang={lang} className={`${pretendard.variable} ${instrument.variable}`}>
-      <body className="bg-paper text-ink">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">
+    <html lang={lang} className={`${pretendard.variable} ${instrument.variable} bg-void`}>
+      <body className="site bg-void text-white">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-gold focus:px-4 focus:py-2 focus:font-bold focus:text-ink"
+        >
           {lang === "ko" ? "본문 바로가기" : "Skip to content"}
         </a>
         <Header locale={lang} nav={dict.nav} />

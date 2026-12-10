@@ -46,22 +46,22 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
 
   return (
     <>
-      <section className="relative overflow-hidden bg-ink pb-16 pt-32 text-white md:pb-24 md:pt-44">
-        {heroPhoto && <Image src={heroPhoto} alt="" fill priority sizes="100vw" className="object-cover opacity-35" />}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/40" />
+      <section className="relative overflow-hidden bg-void pb-16 pt-32 text-white md:pb-24 md:pt-44">
+        {heroPhoto && <Image src={heroPhoto} alt="" fill priority sizes="100vw" className="object-cover brightness-[0.45]" />}
+        <div className="absolute inset-0 bg-gradient-to-t from-void via-void/75 to-void/45" />
         <div className="container-x relative">
-          <Link href={`/${lang}#services`} className="text-sm text-white/70 hover:text-white">
+          <Link href={`/${lang}#services`} className="text-sm font-semibold text-white/70 hover:text-gold">
             ← {dict.services.page.back}
           </Link>
-          <p className="mt-8 font-serif text-2xl text-gold-light italic">{String(index + 1).padStart(2, "0")}</p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-6xl">{item.title}</h1>
+          <p className="mt-8 font-serif text-4xl text-gold italic">{String(index + 1).padStart(2, "0")}</p>
+          <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.04em] md:text-7xl">{item.title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-white/80">{item.lead}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href={`/${lang}/contact?type=${index}#form`} className="btn btn-gold sm:px-8">
               {dict.services.page.ctaButton} →
             </Link>
             {works.length > 0 && (
-              <a href="#works" className="btn border border-white/25 text-white hover:border-white sm:px-8">
+              <a href="#works" className="btn btn-outline sm:px-8">
                 {dict.services.page.works} {works.length}
                 {dict.services.count} ↓
               </a>
@@ -74,7 +74,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="kicker">{dict.services.page.handles}</h2>
-            <ul className="mt-6 divide-y divide-line border-y border-line">
+            <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
               {item.handles.map((h) => (
                 <li key={h} className="flex items-center gap-3 py-4 text-lg font-medium">
                   <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden />
@@ -86,10 +86,10 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
           {photos.length > 0 && (
             <div className="lg:col-span-8">
               <h2 className="kicker">{dict.services.page.photos}</h2>
-              <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
+              <div className="mt-6 grid grid-cols-2 gap-1.5 md:grid-cols-3">
                 {photos.map((src, i) => (
-                  <div key={src} className={`relative overflow-hidden rounded-2xl bg-paper-2 ${i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-auto" : "aspect-square"}`}>
-                    <Image src={src} alt="" fill sizes={i === 0 ? "(min-width: 768px) 45vw, 100vw" : "(min-width: 768px) 22vw, 50vw"} className="object-cover" />
+                  <div key={`${src}-${i}`} className="relative aspect-[4/3] overflow-hidden bg-void-3">
+                    <Image src={src} alt="" fill sizes="(min-width: 768px) 28vw, 50vw" className="object-cover" />
                   </div>
                 ))}
               </div>
@@ -98,30 +98,30 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         </div>
       </section>
 
-      <section id="works" className="scroll-mt-20 border-t border-line bg-white py-20 md:py-28">
+      <section id="works" className="scroll-mt-28 border-t border-white/10 bg-void-2 py-20 md:py-28">
         <div className="container-x">
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            {dict.services.page.works} <span className="text-ink/35">{works.length}</span>
+          <h2 className="text-3xl font-extrabold tracking-tight md:text-5xl">
+            {dict.services.page.works} <span className="text-gold">{works.length}</span>
           </h2>
           {works.length ? (
-            <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
               {works.map((w) => (
                 <div key={w.id}>
                   <WorkCard work={w} locale={lang} dict={dict} />
-                  {field(w, "summary", lang) && <p className="mt-3 leading-relaxed text-ink/60">{field(w, "summary", lang)}</p>}
+                  {field(w, "summary", lang) && <p className="mt-3 px-1 leading-relaxed text-white/70">{field(w, "summary", lang)}</p>}
                 </div>
               ))}
             </div>
           ) : (
-            <p className="mt-10 text-ink/60">{dict.services.page.empty}</p>
+            <p className="mt-10 text-white/70">{dict.services.page.empty}</p>
           )}
         </div>
       </section>
 
       <section className="py-20 md:py-24">
         <div className="container-x">
-          <div className="flex flex-col items-start gap-5 rounded-3xl bg-ink p-8 text-white md:flex-row md:items-center md:justify-between md:p-12">
-            <p className="text-xl font-bold md:text-3xl">{dict.services.page.cta}</p>
+          <div className="flex flex-col items-start gap-5 border border-gold/40 bg-gold/10 p-8 md:flex-row md:items-center md:justify-between md:p-12">
+            <p className="text-xl font-extrabold md:text-3xl">{dict.services.page.cta}</p>
             <Link href={`/${lang}/contact?type=${index}#form`} className="btn btn-gold shrink-0">
               {dict.services.page.ctaButton} →
             </Link>
@@ -132,7 +132,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
               .filter((s) => s.key !== category)
               .map((s) => (
                 <li key={s.key}>
-                  <Link href={`/${lang}/services/${s.key}`} className="inline-block rounded-full border border-ink/15 px-5 py-2.5 text-sm font-medium transition-colors hover:border-ink">
+                  <Link href={`/${lang}/services/${s.key}`} className="inline-block rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-gold hover:text-gold">
                     {s.title}
                   </Link>
                 </li>

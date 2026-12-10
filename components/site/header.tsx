@@ -13,7 +13,7 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -44,20 +44,22 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
     { href: `/${locale}/contact`, label: nav.contact },
   ];
 
+  const solid = scrolled || open;
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 border-b bg-paper/88 backdrop-blur-md transition-colors duration-300 ${
-        scrolled || open ? "border-line" : "border-transparent"
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        solid ? "border-b border-white/10 bg-black/72 backdrop-blur-md" : "border-b border-transparent bg-transparent"
       }`}
     >
       <div className="container-x flex h-16 items-center justify-between md:h-20">
         <Link href={`/${locale}`} className="relative z-10 shrink-0" aria-label="JS & PARTNERS home">
-          <Image src="/brand/logo-dark.png" alt="JS & PARTNERS" width={135} height={35} priority className="h-7 w-auto md:h-8" />
+          <Image src="/brand/logo-vivid.png" alt="JS & PARTNERS" width={135} height={35} priority className="h-7 w-auto md:h-8" />
         </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-[0.95rem] font-medium text-ink/70 transition-colors hover:text-ink">
+            <Link key={l.href} href={l.href} className="text-[0.95rem] font-semibold text-white/80 transition-colors hover:text-gold">
               {l.label}
             </Link>
           ))}
@@ -67,17 +69,17 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
           <Link
             href={switchHref}
             hrefLang={other}
-            className="rounded-full px-3 py-2 text-sm font-semibold tracking-wide text-ink/60 transition-colors hover:text-ink"
+            className="rounded-full px-3 py-2 text-sm font-bold tracking-wide text-white/70 transition-colors hover:text-gold"
             aria-label={other === "en" ? "View in English" : "한국어로 보기"}
           >
             {other.toUpperCase()}
           </Link>
-          <Link href={`/${locale}/contact`} className="btn btn-dark hidden !min-h-11 !px-5 text-sm sm:inline-flex">
+          <Link href={`/${locale}/contact`} className="btn btn-gold hidden !min-h-11 !px-5 text-sm sm:inline-flex">
             {nav.cta}
           </Link>
           <button
             type="button"
-            className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full text-ink lg:hidden"
+            className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full text-white lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? nav.close : nav.menu}
@@ -93,17 +95,17 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
 
       <div
         id="mobile-menu"
-        className={`fixed inset-0 top-16 bg-paper transition-[opacity,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-0 top-16 bg-void transition-[opacity,visibility] duration-300 lg:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <nav className="container-x flex flex-col pt-8" aria-label="Mobile">
+        <nav className="container-x flex flex-col pt-6" aria-label="Mobile">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-line py-5 text-2xl font-semibold text-ink">
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-white/10 py-5 text-2xl font-extrabold tracking-tight text-white">
               {l.label}
             </Link>
           ))}
-          <Link href={`/${locale}/contact`} onClick={() => setOpen(false)} className="btn btn-dark mt-8 w-full">
+          <Link href={`/${locale}/contact`} onClick={() => setOpen(false)} className="btn btn-gold mt-8 w-full">
             {nav.cta}
           </Link>
         </nav>
