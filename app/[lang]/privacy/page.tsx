@@ -54,10 +54,10 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
   const sections = lang === "ko" ? ko : en;
 
   return (
-    <section className="pb-28 pt-32 md:pt-44">
+    <section className="pb-28 pt-32 md:pt-40">
       <div className="container-x max-w-3xl">
-        <h1 className="text-4xl font-bold tracking-tight md:text-5xl">{lang === "ko" ? "개인정보처리방침" : "Privacy Policy"}</h1>
-        <p className="mt-5 text-ink/65">
+        <h1 className="text-[clamp(2.4rem,6vw,4.5rem)] leading-[1] font-extrabold tracking-[-0.045em]">{lang === "ko" ? "개인정보처리방침" : "Privacy Policy"}</h1>
+        <p className="mt-5 text-white/70">
           {lang === "ko"
             ? `${company}(이하 "회사")는 개인정보 보호법에 따라 정보주체의 개인정보를 보호하고 관련 고충을 원활하게 처리하기 위해 다음과 같이 개인정보처리방침을 수립·공개합니다.`
             : `${company} ("we") handles personal information in accordance with the Personal Information Protection Act of Korea, as described below.`}
@@ -66,7 +66,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
           {sections.map((sec) => (
             <div key={sec.h}>
               <h2 className="text-lg font-bold">{sec.h}</h2>
-              <p className="mt-3 leading-relaxed text-ink/75">{sec.p}</p>
+              <p className="mt-3 leading-relaxed text-white/75">{sec.p}</p>
             </div>
           ))}
         </div>

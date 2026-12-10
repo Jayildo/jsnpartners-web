@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/works/[slu
 
 export default function WorkPage(props: PageProps<"/[lang]/works/[slug]">) {
   return (
-    <Suspense fallback={<div className="min-h-[80vh] bg-ink" />}>
+    <Suspense fallback={<div className="min-h-[80vh] bg-void" />}>
       <WorkDetail {...props} />
     </Suspense>
   );
@@ -55,71 +55,83 @@ async function WorkDetail({ params }: PageProps<"/[lang]/works/[slug]">) {
     { label: dict.works.facts.scope, value: t("scope") },
   ].filter((f) => f.value);
   const story = t("story");
-  const more = works.filter((w) => w.slug !== work.slug).slice(0, 3);
+  const more = works.filter((w) => w.slug !== work.slug).slice(0, 4);
 
   return (
     <article>
-      <header className="relative flex min-h-[70svh] items-end overflow-hidden bg-ink text-white">
-        {work.cover_url && <Image src={work.cover_url} alt="" fill priority sizes="100vw" className="object-cover opacity-60" />}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/20" />
-        <div className="container-x relative pb-14 pt-32 md:pb-20">
-          <Link href={`/${lang}/works`} className="text-sm text-white/70 hover:text-white">
+      <header className="relative flex min-h-[100svh] items-end overflow-hidden bg-void text-white">
+        {work.cover_url && <Image src={work.cover_url} alt="" fill priority sizes="100vw" className="object-cover brightness-75" />}
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/60" />
+        <div className="relative w-full px-[clamp(1.25rem,4vw,3rem)] pt-32 pb-12 md:pb-16">
+          <Link href={`/${lang}/works`} className="text-sm font-bold tracking-[0.16em] text-gold uppercase">
             ← {dict.works.back}
           </Link>
-          <p className="mt-8 text-sm font-medium tracking-[0.14em] text-gold-light uppercase">{dict.categories[work.category]}</p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">{t("title")}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{t("summary")}</p>
+          <p className="kicker mt-8">{dict.categories[work.category]}</p>
+          <h1 className="mt-4 max-w-5xl text-[clamp(2.8rem,6.5vw,6.5rem)] leading-[0.96] font-extrabold tracking-[-0.05em]">{t("title")}</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">{t("summary")}</p>
         </div>
       </header>
 
-      <div className="container-x grid gap-14 py-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20 lg:py-28">
-        <aside>
-          <dl className="divide-y divide-ink/10 border-y border-ink/10 lg:sticky lg:top-28">
+      <div className="grid lg:grid-cols-12">
+        <aside className="border-b border-white/15 px-[clamp(1.25rem,4vw,3rem)] py-10 lg:col-span-4 lg:border-r lg:border-b-0 lg:px-10 lg:py-16">
+          <dl className="divide-y divide-white/15 border-y border-white/15 lg:sticky lg:top-28">
             {facts.map((f) => (
-              <div key={f.label} className="grid grid-cols-[6rem_1fr] gap-4 py-4 text-[0.95rem]">
-                <dt className="text-ink/50">{f.label}</dt>
-                <dd className="font-medium">{f.value}</dd>
+              <div key={f.label} className="py-4">
+                <dt className="text-xs font-bold tracking-[0.16em] text-gold uppercase">{f.label}</dt>
+                <dd className="mt-1 text-lg font-semibold">{f.value}</dd>
               </div>
             ))}
           </dl>
         </aside>
-        <div>
+        <div className="px-[clamp(1.25rem,4vw,3rem)] py-12 lg:col-span-8 lg:py-16">
           {story && (
             <section>
               <h2 className="kicker">{dict.works.story}</h2>
-              <div className="mt-5 space-y-5 text-lg leading-[1.85] text-ink/80 whitespace-pre-line">{story}</div>
+              <div className="mt-6 max-w-2xl space-y-5 text-lg leading-[1.85] text-white/80 whitespace-pre-line">{story}</div>
             </section>
           )}
-          {work.gallery.length > 0 && (
-            <section className={story ? "mt-16" : ""}>
-              <h2 className="kicker">{dict.works.gallery}</h2>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                {work.gallery.map((src, i) => (
-                  <div key={src} className={`relative overflow-hidden rounded-2xl bg-paper-2 ${i % 3 === 0 ? "aspect-[16/10] sm:col-span-2" : "aspect-[4/3]"}`}>
-                    <Image src={src} alt={`${t("title")} ${i + 1}`} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-          <div className={`${story || work.gallery.length ? "mt-16" : ""} flex flex-col items-start gap-5 rounded-3xl bg-ink p-8 text-white md:flex-row md:items-center md:justify-between md:p-10`}>
-            <p className="text-xl font-bold md:text-2xl">{dict.works.cta}</p>
-            <Link href={`/${lang}/contact`} className="btn btn-gold shrink-0">
-              {dict.works.ctaButton} →
-            </Link>
-          </div>
         </div>
       </div>
 
+      {work.gallery.length > 0 && (
+        <section className="border-t border-white/15 py-6">
+          <h2 className="kicker px-[clamp(1.25rem,4vw,3rem)] py-6">{dict.works.gallery}</h2>
+          <div className="space-y-3 px-3">
+            {work.gallery.map((src, i) => (
+              <div
+                key={src}
+                className={`relative overflow-hidden bg-void-3 ${i % 2 === 0 ? "aspect-[16/9] lg:mr-[8%]" : "aspect-[16/10] lg:ml-[14%]"}`}
+              >
+                <Image src={src} alt={`${t("title")} ${i + 1}`} fill sizes="100vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="bg-gold px-[clamp(1.25rem,4vw,3rem)] py-16 text-ink md:py-20">
+        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <p className="max-w-3xl text-[clamp(2rem,4.5vw,3.75rem)] leading-[1] font-extrabold tracking-[-0.04em]">{dict.works.cta}</p>
+          <Link href={`/${lang}/contact`} className="btn btn-dark shrink-0">
+            {dict.works.ctaButton} →
+          </Link>
+        </div>
+      </section>
+
       {more.length > 0 && (
-        <section className="border-t border-ink/10 py-20 md:py-28">
-          <div className="container-x">
-            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">{dict.works.more}</h2>
-            <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {more.map((w) => (
-                <WorkCard key={w.id} work={w} locale={lang} dict={dict} />
-              ))}
-            </div>
+        <section className="py-12 md:py-16">
+          <div className="flex items-end justify-between px-[clamp(1.25rem,4vw,3rem)]">
+            <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">{dict.works.more}</h2>
+            <Link href={`/${lang}/works`} className="text-sm font-bold tracking-[0.16em] text-gold uppercase">
+              {dict.works.all} →
+            </Link>
+          </div>
+          <div className="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-4">
+            {more.map((w) => (
+              <div key={w.id} className="w-[78vw] shrink-0 snap-start sm:w-[42vw] lg:w-[28vw]">
+                <WorkCard work={w} locale={lang} dict={dict} tall />
+              </div>
+            ))}
           </div>
         </section>
       )}

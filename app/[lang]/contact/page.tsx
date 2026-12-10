@@ -23,7 +23,12 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const settings = await getSiteSettings();
   return (
     <div className="pt-16 md:pt-20">
-      <ContactSection locale={lang} dict={dict} settings={settings} headingLevel="h1" />
+      <section className="bg-gold px-[clamp(1.25rem,4vw,3rem)] py-16 text-ink md:py-24">
+        <p className="text-xs font-bold tracking-[0.22em] uppercase">{dict.contact.kicker}</p>
+        <h1 className="mt-4 max-w-4xl text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.95] font-extrabold tracking-[-0.045em]">{dict.contact.title}</h1>
+        <p className="mt-6 max-w-xl text-lg">{dict.contact.intro}</p>
+      </section>
+      <ContactSection locale={lang} dict={dict} settings={settings} />
     </div>
   );
 }

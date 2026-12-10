@@ -7,9 +7,14 @@
   --color-paper: #faf8f3;
   --color-paper-2: #f1ede4;
   --color-line: #e4ded1;
-  --color-gold: #c9a45c;
-  --color-gold-light: #e7d3a3;
-  --color-gold-dark: #9c7b3c;
+  --color-void: #050506;
+  --color-void-2: #0e0e11;
+  --color-void-3: #16161a;
+  /* Vivid gold. #ffb000 on #050506 is about 11:1, so it stays readable as text. */
+  --color-gold: #ffb000;
+  --color-gold-light: #ffd15a;
+  /* Darker gold for small text on the light admin surface (about 6:1 on white). */
+  --color-gold-dark: #7c5a00;
   --color-mute: #8a8780;
 
   --font-sans: var(--font-pretendard), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -34,8 +39,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-gold-light);
     outline-offset: 3px;
+  }
+
+  .btn-gold:focus-visible {
+    outline-color: #fff;
   }
 
   ::selection {
@@ -53,19 +62,19 @@
   }
 
   .kicker {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.125rem;
-    letter-spacing: 0.01em;
-    color: var(--color-gold-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold);
   }
 
   .eyebrow {
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-weight: 700;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgb(11 11 12 / 0.5);
+    color: var(--color-gold);
   }
 
   .btn {
@@ -76,7 +85,7 @@
     min-height: 3.25rem;
     padding: 0 1.5rem;
     border-radius: 999px;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.975rem;
     transition:
       background-color 0.25s ease,
@@ -95,20 +104,22 @@
     background: var(--color-gold-light);
   }
   .btn-ghost {
-    border: 1px solid rgb(255 255 255 / 0.28);
+    border: 1px solid rgb(255 255 255 / 0.35);
     color: white;
   }
   .btn-ghost:hover {
-    border-color: white;
-    background: rgb(255 255 255 / 0.06);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    background: rgb(255 176 0 / 0.08);
   }
   .btn-outline {
-    border: 1px solid rgb(11 11 12 / 0.18);
-    color: var(--color-ink);
-    background: white;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    color: white;
+    background: transparent;
   }
   .btn-outline:hover {
-    border-color: var(--color-ink);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
   }
   .btn-dark {
     background: var(--color-ink);
@@ -197,6 +208,123 @@
   }
 }
 
+/* Public site sits on black. Admin keeps the light field styles above. */
+.site {
+  color-scheme: dark;
+  overflow-x: clip;
+  background: var(--color-void);
+  color: #f5f5f5;
+}
+
+.site .field {
+  border: none;
+  border-bottom: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 0;
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  color: #fff;
+  caret-color: var(--color-gold);
+}
+.site .field:focus {
+  border-bottom-color: var(--color-gold);
+  box-shadow: none;
+}
+.site .field::placeholder {
+  color: rgb(255 255 255 / 0.62);
+}
+.site .field:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  caret-color: var(--color-gold);
+  box-shadow: 0 0 0 1000px #16161a inset;
+}
+.site .chip {
+  border-color: rgb(255 255 255 / 0.22);
+  color: #fff;
+  background: transparent;
+}
+.site .chip:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+.site input:checked + .chip {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #111;
+  font-weight: 700;
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-progress {
+  width: 0;
+  animation: hero-progress 5.6s linear forwards;
+}
+
+.rise {
+  animation: rise 1s var(--ease-out-expo) both;
+}
+.rise-2 { animation-delay: 0.12s; }
+.rise-3 { animation-delay: 0.24s; }
+.rise-4 { animation-delay: 0.4s; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.scroll-cue {
+  transform-origin: top;
+  animation: cue 1.6s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 /* Gentle reveal on scroll where supported; content stays visible elsewhere. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -222,5 +350,25 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .marquee {
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    row-gap: 0.75rem;
+  }
+  .marquee-clone {
+    display: none;
+  }
+  .hero-progress {
+    animation: none;
+    width: 100%;
+  }
+  .rise,
+  .scroll-cue {
+    animation: none;
   }
 }

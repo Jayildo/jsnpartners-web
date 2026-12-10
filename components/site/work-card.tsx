@@ -4,41 +4,55 @@ import { field } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale, Work } from "@/lib/types";
 
-export function WorkCard({ work, locale, dict, size = "md", priority }: { work: Work; locale: Locale; dict: Dictionary; size?: "md" | "lg"; priority?: boolean }) {
+export function WorkCard({
+  work,
+  locale,
+  dict,
+  tall,
+  priority,
+}: {
+  work: Work;
+  locale: Locale;
+  dict: Dictionary;
+  /** Taller portrait tile, used to break a uniform grid. */
+  tall?: boolean;
+  priority?: boolean;
+}) {
   const title = field(work, "title", locale);
+  const host = field(work, "host", locale);
   const date = field(work, "date_label", locale);
-  const venue = field(work, "venue", locale);
-  const participants = field(work, "participants", locale);
 
   return (
-    <Link href={`/${locale}/works/${work.slug}`} className="group block">
-      <div className={`relative overflow-hidden rounded-2xl bg-ink-3 ${size === "lg" ? "aspect-[4/3] md:aspect-[16/10]" : "aspect-[4/3]"}`}>
-        {!work.cover_url && (
-          // No real photo yet: a typographic cover instead of a stock image.
-          <div className="absolute inset-0 flex items-end bg-ink p-6 pt-14">
-            <p className="line-clamp-3 font-serif text-2xl leading-snug text-white/85 italic md:text-[1.7rem]">{title}</p>
-          </div>
-        )}
-        {work.cover_url && (
+    <Link href={`/${locale}/works/${work.slug}`} data-work-card className="group relative block overflow-hidden bg-void-3">
+      <div className={`relative ${tall ? "aspect-[3/4]" : "aspect-[4/5]"}`}>
+        {work.cover_url ? (
           <Image
             src={work.cover_url}
-            alt={title}
+            alt=""
             fill
             priority={priority}
-            sizes={size === "lg" ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
-            className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover brightness-[0.72] transition duration-700 ease-out-expo group-hover:scale-110 group-hover:brightness-100"
           />
+        ) : (
+          <div className="absolute inset-0 bg-void-2">
+            <div className="absolute inset-x-6 top-8 h-px bg-gold" aria-hidden />
+            <p className="absolute inset-x-6 bottom-24 font-serif text-3xl leading-snug text-white/90 italic">{title}</p>
+          </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
-        <span className="absolute left-4 top-4 rounded-full bg-ink/60 px-3 py-1 text-xs font-medium text-white backdrop-blur">
-          {dict.categories[work.category]}
-        </span>
-      </div>
-      <div className="mt-5">
-        <h3 className={`font-bold leading-snug tracking-tight transition-colors group-hover:text-gold-dark ${size === "lg" ? "text-2xl md:text-3xl" : "text-xl"}`}>
-          {title}
-        </h3>
-        <p className="mt-2 text-sm text-current/60">{[date, venue, participants].filter(Boolean).join(" · ")}</p>
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80 transition duration-500 group-hover:opacity-90" />
+        <span className="pointer-events-none absolute inset-3 border border-gold opacity-0 transition duration-500 group-hover:opacity-100" aria-hidden />
+        <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+          <p className="text-[0.68rem] font-bold tracking-[0.2em] text-gold uppercase">{dict.categories[work.category]}</p>
+          <h3 className={`mt-2 text-white transition duration-500 ${work.cover_url ? "text-xl font-extrabold leading-tight tracking-tight group-hover:text-2xl" : "font-serif text-2xl italic"}`}>
+            {work.cover_url ? title : host || date}
+          </h3>
+          {work.cover_url && (host || date) && (
+            <p className="mt-2 max-h-0 overflow-hidden text-sm text-white/80 opacity-0 transition-all duration-500 group-hover:max-h-16 group-hover:opacity-100">
+              {[host, date].filter(Boolean).join(" · ")}
+            </p>
+          )}
+        </div>
       </div>
     </Link>
   );
