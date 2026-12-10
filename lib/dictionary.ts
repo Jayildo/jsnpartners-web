@@ -33,10 +33,10 @@ const ko = {
     intro:
       "롯데호텔 서울의 120명 규모 시상식도, 도쿄 마쿠하리 메세의 한국관 운영도 같은 팀이 맡았습니다.",
     pillars: [
-      { title: "기획 · 연출", body: "행사 목적과 대상에 맞춰 프로그램, 연출 콘셉트, 참가자 경험을 설계합니다." },
-      { title: "운영 · 진행", body: "등록, 의전, VIP 케어, 세션 운영까지 현장을 총괄하고 리스크를 관리합니다." },
-      { title: "제작 · 기술", body: "무대, 음향, 조명, LED, 제작물을 전문 파트너와 함께 하나의 공정으로 관리합니다." },
-      { title: "글로벌 행사", body: "해외 전시와 국제 행사에서 다국어 운영, 해외 연사·바이어 응대를 지원합니다." },
+      { title: "기획 · 연출", body: "누가 오는 행사인지부터 정합니다. 그에 맞춰 순서와 무대 구성, 참석자가 머무는 시간을 짭니다." },
+      { title: "운영 · 진행", body: "등록 데스크, VIP 응대, 세션 사이 전환까지 행사 당일 현장은 저희가 직접 챙깁니다." },
+      { title: "제작 · 기술", body: "무대, 음향, 조명, LED는 협력사가 맡고 설치 일정과 리허설 시간은 저희가 짭니다." },
+      { title: "해외 행사", body: "도쿄 게임쇼 한국관처럼 해외 현장도 운영합니다. 해외 연사, 바이어 응대와 통역도 함께 준비합니다." },
     ],
   },
   network: {
@@ -47,9 +47,9 @@ const ko = {
     hub: "총괄 PM · 기획 · 현장 운영",
     fields: ["무대 · 음향 · 조명", "LED · 영상 · 중계", "공간 · 베뉴", "제작물 · 사인", "통역 · 의전", "케이터링", "등록 · IT 시스템", "촬영 · 기록"],
     points: [
-      { title: "단일 창구", body: "고객은 JS & PARTNERS 한 곳과만 소통합니다. 파트너 간 조율은 저희가 맡습니다." },
-      { title: "검증된 파트너", body: "반복 협업으로 손발을 맞춘 파트너와 함께해 품질 편차를 줄입니다." },
-      { title: "통합 품질 관리", body: "운영 매뉴얼과 리허설로 모든 파트너의 공정을 하나의 일정으로 묶습니다." },
+      { title: "연락은 한 곳으로", body: "무대 업체, 영상 업체에 따로 전화하실 일이 없습니다. 업체끼리 맞추는 일은 저희가 합니다." },
+      { title: "같이 해 본 협력사", body: "처음 만나는 업체보다 손발을 맞춰 본 업체와 갑니다. 그래야 당일 현장이 덜 흔들립니다." },
+      { title: "큐시트 하나로", body: "업체마다 다른 일정을 큐시트 하나에 맞추고, 행사 전 리허설로 한 번 더 확인합니다." },
     ],
   },
   partners: {
@@ -202,10 +202,10 @@ const en: Dictionary = {
     intro:
       "A 120-guest awards ceremony at Lotte Hotel Seoul and the Korea Pavilion at Makuhari Messe in Tokyo were run by the same team.",
     pillars: [
-      { title: "Planning & creative", body: "Program, creative concept and attendee experience designed around the purpose and audience of the event." },
-      { title: "Operations", body: "Registration, protocol, VIP care and session management, with one team in charge of the floor and its risks." },
-      { title: "Production", body: "Staging, sound, lighting, LED and printed materials, managed with specialist partners as a single workflow." },
-      { title: "Global events", body: "Multilingual operations, international speakers and buyer meetings for overseas shows and global events." },
+      { title: "Planning & creative", body: "We start with who is coming. The running order, stage layout and how long guests stay all follow from that." },
+      { title: "Operations", body: "Registration desk, VIP guests, changeovers between sessions: on the day, we run the floor ourselves." },
+      { title: "Production", body: "Partners handle staging, sound, lighting and LED. We set the build schedule and rehearsal times." },
+      { title: "Overseas events", body: "We run events abroad too, like the Korea Pavilion at Tokyo Game Show, including speakers, buyers and interpreters." },
     ],
   },
   network: {
@@ -216,9 +216,9 @@ const en: Dictionary = {
     hub: "Lead PM · Planning · On-site operations",
     fields: ["Staging · Sound · Lighting", "LED · Video · Streaming", "Venues", "Production · Signage", "Interpretation · Protocol", "Catering", "Registration · IT", "Photo · Video coverage"],
     points: [
-      { title: "One point of contact", body: "You talk to JS & PARTNERS only. We coordinate every partner." },
-      { title: "Proven partners", body: "Partners we have worked with again and again, so quality stays consistent." },
-      { title: "Integrated quality control", body: "Run sheets and rehearsals bring every partner onto one schedule." },
+      { title: "One number to call", body: "No separate calls to the stage company or the video crew. We sort things out between them." },
+      { title: "Partners we know", body: "We work with vendors we have worked with before, not strangers. That keeps the day steady." },
+      { title: "One cue sheet", body: "Every vendor's timing goes on one cue sheet, then we check it again at rehearsal." },
     ],
   },
   partners: {
