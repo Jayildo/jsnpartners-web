@@ -42,13 +42,10 @@ const ko = {
   },
   network: {
     kicker: "How we work",
-    title: "현장은 협력사와 함께,\n연락 창구는 저희 한 곳",
+    title: "조명, 케이터링, 촬영까지",
+    intro: "각 분야 최고들과 함께 완벽한 순간을 선사합니다.",
     hub: "총괄 PM · 무대 · 음향 · 현장 운영",
     fields: ["조명", "LED · 영상 · 중계", "공간 · 베뉴", "제작물 · 사인", "통역 · 의전", "케이터링", "등록 · IT 시스템", "촬영 · 기록"],
-    points: [
-      { title: "같이 해 본 협력사", body: "처음 만나는 업체보다 손발을 맞춰 본 업체와 갑니다. 그래야 당일 현장이 덜 흔들립니다." },
-      { title: "큐시트 하나로", body: "업체마다 다른 일정을 큐시트 하나에 맞추고, 행사 전 리허설로 한 번 더 확인합니다." },
-    ],
   },
   partners: {
     kicker: "Clients & Partners",
@@ -257,13 +254,10 @@ const en: Dictionary = {
   },
   network: {
     kicker: "How we work",
-    title: "Partners on the floor.\nOne point of contact: us.",
+    title: "Lighting, catering, filming and more",
+    intro: "We work with the best in each field to make every moment flawless.",
     hub: "Lead PM · Stage · Sound · On-site operations",
     fields: ["Lighting", "LED · Video · Streaming", "Venues", "Production · Signage", "Interpretation · Protocol", "Catering", "Registration · IT", "Photo · Video coverage"],
-    points: [
-      { title: "Partners we know", body: "We work with vendors we have worked with before, not strangers. That keeps the day steady." },
-      { title: "One cue sheet", body: "Every vendor's timing goes on one cue sheet, then we check it again at rehearsal." },
-    ],
   },
   partners: {
     kicker: "Clients & Partners",
