@@ -36,7 +36,7 @@ const ko = {
     pillars: [
       { title: "기획 · 연출", body: "누가 오는 행사인지부터 정합니다. 그에 맞춰 순서와 무대 구성, 참석자가 머무는 시간을 짭니다." },
       { title: "운영 · 진행", body: "등록 데스크, VIP 응대, 세션 사이 전환까지 행사 당일 현장은 저희가 직접 챙깁니다." },
-      { title: "제작 · 기술", body: "무대, 음향, 조명, LED는 협력사가 맡고 설치 일정과 리허설 시간은 저희가 짭니다." },
+      { title: "제작 · 기술", body: "무대와 음향은 저희가 직접 수행합니다. 조명과 LED는 협력사가 맡고, 설치 일정과 리허설 시간은 저희가 짭니다." },
       { title: "해외 행사", body: "도쿄 게임쇼 한국관처럼 해외 현장도 운영합니다. 해외 연사, 바이어 응대와 통역도 함께 준비합니다." },
     ],
   },
@@ -44,11 +44,11 @@ const ko = {
     kicker: "How we work",
     title: "현장은 협력사와 함께,\n연락 창구는 저희 한 곳",
     intro:
-      "행사 하나에 무대, 영상, 통역, 케이터링 업체가 따로 붙습니다. 업체마다 일정을 맞추고 서로 조율하는 일은 저희가 합니다.",
-    hub: "총괄 PM · 기획 · 현장 운영",
-    fields: ["무대 · 음향 · 조명", "LED · 영상 · 중계", "공간 · 베뉴", "제작물 · 사인", "통역 · 의전", "케이터링", "등록 · IT 시스템", "촬영 · 기록"],
+      "무대와 음향은 저희가 직접 수행합니다. 영상, 통역, 케이터링은 협력사가 맡고, 그 일정은 저희가 맞춥니다.",
+    hub: "총괄 PM · 무대 · 음향 · 현장 운영",
+    fields: ["조명", "LED · 영상 · 중계", "공간 · 베뉴", "제작물 · 사인", "통역 · 의전", "케이터링", "등록 · IT 시스템", "촬영 · 기록"],
     points: [
-      { title: "연락은 한 곳으로", body: "무대 업체, 영상 업체에 따로 전화하실 일이 없습니다. 업체끼리 맞추는 일은 저희가 합니다." },
+      { title: "연락은 한 곳으로", body: "무대와 음향은 저희가 직접 수행합니다. 영상 업체에 따로 전화하실 일은 없습니다." },
       { title: "같이 해 본 협력사", body: "처음 만나는 업체보다 손발을 맞춰 본 업체와 갑니다. 그래야 당일 현장이 덜 흔들립니다." },
       { title: "큐시트 하나로", body: "업체마다 다른 일정을 큐시트 하나에 맞추고, 행사 전 리허설로 한 번 더 확인합니다." },
     ],
@@ -93,9 +93,9 @@ const ko = {
       },
       {
         key: "workshop",
-        title: "워크숍 · 연수",
-        body: "1박 2일, 여러 장소를 옮겨 다니는 단체 일정. 버스와 숙소, 식사, 강의장을 한 번에 짭니다.",
-        lead: "워크숍은 강의보다 이동이 더 어렵습니다. 전세버스 배차, 식당 예약, 숙소 배정, 견학지 일정을 하나의 일정표로 맞춥니다. 강릉에서 임업인 130여 명의 1박 2일 워크숍을, 대구에서 원주 지역 교원들의 IB 교육 연수를 진행했습니다.",
+        title: "워크숍 · 연수 · 취업",
+        body: "교원 연수, 취업캠프, 취업박람회처럼 교육이 목적인 일정. 강의장과 상담 부스, 버스, 식사를 한 번에 짭니다.",
+        lead: "워크숍은 강의보다 이동이 더 어렵습니다. 전세버스 배차, 식당 예약, 숙소 배정, 견학지 일정을 하나의 일정표로 맞춥니다. 강릉에서 임업인 130여 명의 1박 2일 워크숍을, 대구에서 원주 지역 교원들의 IB 교육 연수를 진행했습니다. 한라대학교 한라관에서는 외국인 유학생 취업박람회도 열었습니다.",
         handles: ["전세버스 · 이동 동선", "숙소 · 식사 예약", "강의장 · 강사 섭외", "견학 · 문화 일정"],
       },
       {
@@ -167,7 +167,7 @@ const ko = {
   form: {
     steps: ["행사 정보", "연락처", "요청 내용"],
     eventType: "행사 유형",
-    eventTypes: ["컨퍼런스 · 포럼", "시상식 · 기념식", "워크숍 · 연수", "박람회 · 마켓 · 전시", "지역축제 · 체육대회", "파티 · 웨딩", "기타"],
+    eventTypes: ["컨퍼런스 · 포럼", "시상식 · 기념식", "워크숍 · 연수 · 취업", "박람회 · 마켓 · 전시", "지역축제 · 체육대회", "파티 · 웨딩", "기타"],
     attendees: "예상 참가 인원",
     attendeeOptions: ["~50명", "50~200명", "200~500명", "500명 이상", "미정"],
     budget: "예산 범위",
@@ -254,7 +254,7 @@ const en: Dictionary = {
     pillars: [
       { title: "Planning & creative", body: "We start with who is coming. The running order, stage layout and how long guests stay all follow from that." },
       { title: "Operations", body: "Registration desk, VIP guests, changeovers between sessions: on the day, we run the floor ourselves." },
-      { title: "Production", body: "Partners handle staging, sound, lighting and LED. We set the build schedule and rehearsal times." },
+      { title: "Production", body: "We do stage and sound ourselves. Partners handle lighting and LED. We set the build schedule and rehearsal times." },
       { title: "Overseas events", body: "We run events abroad too, like the Korea Pavilion at Tokyo Game Show, including speakers, buyers and interpreters." },
     ],
   },
@@ -262,11 +262,11 @@ const en: Dictionary = {
     kicker: "How we work",
     title: "Partners on the floor.\nOne point of contact: us.",
     intro:
-      "One event brings in separate vendors for staging, video, interpretation and catering. We handle their schedules and the coordination between them.",
-    hub: "Lead PM · Planning · On-site operations",
-    fields: ["Staging · Sound · Lighting", "LED · Video · Streaming", "Venues", "Production · Signage", "Interpretation · Protocol", "Catering", "Registration · IT", "Photo · Video coverage"],
+      "We do stage and sound ourselves. Video, interpretation and catering come from partners, and we set their schedules.",
+    hub: "Lead PM · Stage · Sound · On-site operations",
+    fields: ["Lighting", "LED · Video · Streaming", "Venues", "Production · Signage", "Interpretation · Protocol", "Catering", "Registration · IT", "Photo · Video coverage"],
     points: [
-      { title: "One number to call", body: "No separate calls to the stage company or the video crew. We sort things out between them." },
+      { title: "One number to call", body: "We do stage and sound ourselves. There is no separate call to the video crew." },
       { title: "Partners we know", body: "We work with vendors we have worked with before, not strangers. That keeps the day steady." },
       { title: "One cue sheet", body: "Every vendor's timing goes on one cue sheet, then we check it again at rehearsal." },
     ],
@@ -311,9 +311,9 @@ const en: Dictionary = {
       },
       {
         key: "workshop",
-        title: "Workshops & Study Trips",
-        body: "Two-day group programmes across several venues. Coaches, rooms, meals and lecture halls on one plan.",
-        lead: "In a workshop, moving people is harder than the lectures. Coach schedules, restaurant bookings, room allocation and site visits go on one timetable. We ran a two-day workshop for 130 foresters in Gangneung and an IB teaching study trip to Daegu for teachers from Wonju.",
+        title: "Workshops, Training & Careers",
+        body: "Study trips, job camps and job fairs. Lecture halls, advice booths, coaches and meals on one plan.",
+        lead: "In a workshop, moving people is harder than the lectures. Coach schedules, restaurant bookings, room allocation and site visits go on one timetable. We ran a two-day workshop for 130 foresters in Gangneung and an IB teaching study trip to Daegu for teachers from Wonju. We also ran a job fair for international students at Halla Hall, Halla University.",
         handles: ["Coaches & transfers", "Rooms & meals", "Lecture halls & speakers", "Site visits & culture"],
       },
       {
@@ -385,7 +385,7 @@ const en: Dictionary = {
   form: {
     steps: ["The event", "Your details", "Your request"],
     eventType: "Event type",
-    eventTypes: ["Conference / Forum", "Awards / Ceremony", "Workshop / Study trip", "Fair / Market / Exhibition", "Festival / Sports day", "Party / Wedding", "Other"],
+    eventTypes: ["Conference / Forum", "Awards / Ceremony", "Workshop / Training / Careers", "Fair / Market / Exhibition", "Festival / Sports day", "Party / Wedding", "Other"],
     attendees: "Expected attendance",
     attendeeOptions: ["Up to 50", "50–200", "200–500", "500+", "Not sure yet"],
     budget: "Budget range (KRW)",
