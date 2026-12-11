@@ -493,8 +493,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
       en: "Events, training, promotions.\nIt shows when experts run them.",
     },
     subtitle: {
-      ko: "Seoul Meta Week, Korea Blockchain Week 오프닝 파티, 범부처 의료기기 R&D 어워즈를 진행했습니다. 무대와 음향은 직접 합니다.",
-      en: "We ran Seoul Meta Week, the Korea Blockchain Week opening party and the Medical Device R&D Awards. Stage and sound are done in-house.",
+      ko: "기획부터 현장 운영, 보고서까지 처음과 끝을 책임집니다.",
+      en: "We take responsibility from planning through on-site operations to the final report.",
     },
     image_url: "/seed/seoul-meta-week-2025.jpg",
   },
