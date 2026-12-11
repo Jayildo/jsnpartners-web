@@ -63,6 +63,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <h2 className="mt-4 max-w-3xl text-[clamp(2.2rem,5vw,4.5rem)] leading-[1.02] font-extrabold tracking-[-0.04em] whitespace-pre-line">
           {dict.network.title}
         </h2>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">{dict.network.intro}</p>
         <ul className="mt-12 border-t border-white/15">
           {dict.network.fields.map((label, i) => (
             <li key={label} className="flex items-baseline gap-6 border-b border-white/15 py-5">
@@ -72,15 +73,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           ))}
           <li className="bg-gold px-5 py-6 text-lg font-extrabold text-ink">{dict.network.hub}</li>
         </ul>
-        <ol className="mt-12 grid gap-10 md:grid-cols-2">
-          {dict.network.points.map((p, i) => (
-            <li key={p.title}>
-              <span className="font-serif text-4xl text-gold italic">0{i + 1}</span>
-              <h3 className="mt-3 text-xl font-extrabold">{p.title}</h3>
-              <p className="mt-3 leading-relaxed text-white/70">{p.body}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section id="process" className="scroll-mt-24 border-t border-white/15">

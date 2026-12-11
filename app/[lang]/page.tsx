@@ -102,6 +102,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
             <p className="kicker">{dict.network.kicker}</p>
             <h2 className="mt-4 text-[clamp(2.2rem,4.5vw,4rem)] leading-[1.02] font-extrabold tracking-[-0.04em] whitespace-pre-line">{dict.network.title}</h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70">{dict.network.intro}</p>
           </div>
           <ul className="lg:col-span-7">
             {dict.network.fields.slice(0, 4).map((label, i) => (
@@ -116,15 +117,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             ))}
           </ul>
         </div>
-        <ol className="mt-16 grid border-t border-white/15 md:grid-cols-2">
-          {dict.network.points.map((p, i) => (
-            <li key={p.title} className="reveal border-b border-white/15 px-[clamp(1.25rem,4vw,3rem)] py-8 md:border-b-0 md:border-r md:border-white/15 md:last:border-r-0">
-              <span className="font-serif text-4xl text-gold italic">0{i + 1}</span>
-              <h3 className="mt-4 text-xl font-extrabold">{p.title}</h3>
-              <p className="mt-3 leading-relaxed text-white/70">{p.body}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section id="process" className="scroll-mt-24 border-t border-white/15">
