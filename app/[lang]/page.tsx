@@ -43,7 +43,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className="pointer-events-none absolute inset-0 z-[1] bg-black/45 lg:hidden" />
         <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-[clamp(1.25rem,4vw,3rem)] pt-28 pb-36 lg:pb-24">
           <p className="rise kicker">{pick(settings.hero.eyebrow, lang)}</p>
-          <h1 className="rise rise-2 mt-5 max-w-[14ch] text-[clamp(3rem,8vw,7.6rem)] leading-[0.96] font-extrabold tracking-[-0.05em] whitespace-pre-line text-white">
+          <h1 className="rise rise-2 mt-5 text-[clamp(1.4rem,5.4vw,4.5rem)] leading-[1.08] font-extrabold tracking-[-0.04em] whitespace-pre-line text-white">
             {pick(settings.hero.title, lang)}
           </h1>
           <p className="rise rise-3 mt-6 max-w-md text-base leading-relaxed text-white/75 md:text-lg">{pick(settings.hero.subtitle, lang)}</p>

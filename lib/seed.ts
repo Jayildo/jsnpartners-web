@@ -489,12 +489,12 @@ export const DEFAULT_SETTINGS: SiteSettings = {
       en: "Conference · Awards · Workshop · Fair · Festival",
     },
     title: {
-      ko: "무대와 음향은 저희가 직접 하고,\n영상·통역 업체는 따로 찾지 않으셔도 됩니다",
-      en: "We do stage and sound ourselves.\nNo need to hire video and interpreters separately.",
+      ko: "행사, 교육, 이벤트\n전문가가 하면 다릅니다",
+      en: "Events, training, promotions.\nIt shows when experts run them.",
     },
     subtitle: {
-      ko: "Seoul Meta Week, Korea Blockchain Week 오프닝 파티, 범부처 의료기기 R&D 어워즈. 기획은 저희가 하고, 현장은 오래 손발 맞춘 협력사들과 함께 운영했습니다.",
-      en: "Seoul Meta Week, the Korea Blockchain Week opening party, the Medical Device R&D Awards. We plan the event and run it on site with partners we have worked with for years.",
+      ko: "Seoul Meta Week, Korea Blockchain Week 오프닝 파티, 범부처 의료기기 R&D 어워즈를 진행했습니다. 무대와 음향은 직접 합니다.",
+      en: "We ran Seoul Meta Week, the Korea Blockchain Week opening party and the Medical Device R&D Awards. Stage and sound are done in-house.",
     },
     image_url: "/seed/seoul-meta-week-2025.jpg",
   },
