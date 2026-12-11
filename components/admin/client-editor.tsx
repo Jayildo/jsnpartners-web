@@ -31,11 +31,11 @@ export function ClientEditor({ client, kind = client?.kind ?? "client", isFirst,
             <>
               <label className="block">
                 <span className="mb-1.5 block text-sm font-semibold">협력 분야 (국문)</span>
-                <input name="role_ko" defaultValue={client?.role_ko} placeholder="예: 무대 · 음향 · 조명" className="field !min-h-11 !py-2.5" />
+                <input name="role_ko" defaultValue={client?.role_ko} placeholder="예: LED · 영상 · 중계" className="field !min-h-11 !py-2.5" />
               </label>
               <label className="block">
                 <span className="mb-1.5 block text-sm font-semibold">협력 분야 (English)</span>
-                <input name="role_en" defaultValue={client?.role_en} placeholder="e.g. Staging & AV" className="field !min-h-11 !py-2.5" />
+                <input name="role_en" defaultValue={client?.role_en} placeholder="e.g. LED, video, streaming" className="field !min-h-11 !py-2.5" />
               </label>
             </>
           )}

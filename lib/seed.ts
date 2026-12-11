@@ -489,8 +489,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
       en: "Conference · Awards · Workshop · Fair · Festival",
     },
     title: {
-      ko: "무대, 영상, 통역 업체를\n따로 찾지 않으셔도 됩니다",
-      en: "No need to hire staging, video\nand interpreters separately.",
+      ko: "무대와 음향은 저희가 직접 하고,\n영상·통역 업체는 따로 찾지 않으셔도 됩니다",
+      en: "We do stage and sound ourselves.\nNo need to hire video and interpreters separately.",
     },
     subtitle: {
       ko: "Seoul Meta Week, Korea Blockchain Week 오프닝 파티, 범부처 의료기기 R&D 어워즈. 기획은 저희가 하고, 현장은 오래 손발 맞춘 협력사들과 함께 운영했습니다.",

@@ -12,7 +12,7 @@ const SECTIONS: { kind: ClientKind; title: string; description: string }[] = [
   {
     kind: "partner",
     title: "협력 파트너",
-    description: "무대·영상·제작·통역 등 행사를 함께 만드는 협력사입니다. 협력 분야를 함께 적어주세요.",
+    description: "영상·조명·제작·통역 등 행사를 함께 만드는 협력사입니다. 무대와 음향은 직접 수행하므로 협력 분야에 적지 않습니다.",
   },
 ];
 

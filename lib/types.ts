@@ -44,7 +44,7 @@ export type Client = {
   kind: ClientKind;
   name_ko: string;
   name_en: string;
-  /** Partner's field, e.g. 무대·음향. Empty for clients. */
+  /** Partner's field, e.g. LED·영상. Empty for clients. Stage and sound are in-house. */
   role_ko: string;
   role_en: string;
   logo_url: string | null;
